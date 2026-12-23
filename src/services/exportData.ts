@@ -33,7 +33,7 @@ function toCsv<T extends object>(rows: T[], headers: (keyof T)[]): string {
 export function exportFullJsonBundle(bundle: ExportBundle): void {
   const dateTag = getTodayIsoDate();
   downloadTextFile(
-    `dapuribu-export-${bundle.householdId.toLowerCase()}-${dateTag}.json`,
+    `pantrypal-export-${bundle.householdId.toLowerCase()}-${dateTag}.json`,
     JSON.stringify(bundle, null, 2),
     'application/json;charset=utf-8',
   );
@@ -57,7 +57,7 @@ export function exportStockLogsCsv(bundle: ExportBundle): void {
     'note',
   ]);
   downloadTextFile(
-    `dapuribu-stock-logs-${dateTag}.csv`,
+    `pantrypal-stock-logs-${dateTag}.csv`,
     csv,
     'text/csv;charset=utf-8',
   );
@@ -76,7 +76,7 @@ export function exportMenuFeedbackCsv(bundle: ExportBundle): void {
     'featureSnapshot',
   ]);
   downloadTextFile(
-    `dapuribu-menu-feedback-${dateTag}.csv`,
+    `pantrypal-menu-feedback-${dateTag}.csv`,
     csv,
     'text/csv;charset=utf-8',
   );
@@ -111,7 +111,7 @@ export function exportTransactionsCsv(bundle: ExportBundle): void {
     'transactionTotal',
   ]);
   downloadTextFile(
-    `dapuribu-transaksi-${dateTag}.csv`,
+    `pantrypal-transaksi-${dateTag}.csv`,
     csv,
     'text/csv;charset=utf-8',
   );
