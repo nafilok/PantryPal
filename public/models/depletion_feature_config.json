@@ -1,0 +1,111 @@
+{
+  "model_name": "depletion_model",
+  "version": "1.0.0",
+  "algorithm": "GradientBoostingRegressor",
+  "trained_at": "2026-12-23T17:10:43.665361+00:00",
+  "training_samples": {
+    "total": 3600,
+    "real_household_samples": 0,
+    "synthetic_samples": 3600
+  },
+  "input_name": "float_input",
+  "output_name": "variable",
+  "feature_names": [
+    "current_stock_log1p",
+    "avg_daily_usage_7d_log1p",
+    "avg_daily_usage_30d_log1p",
+    "days_since_last_restock",
+    "member_count",
+    "stock_to_min_ratio",
+    "naive_days_left_7d",
+    "naive_days_left_30d",
+    "usage_acceleration",
+    "is_perishable",
+    "is_staple",
+    "days_to_expiry",
+    "cat_beras_sembako",
+    "cat_bumbu_dapur",
+    "cat_bahan_segar",
+    "cat_minuman_camilan",
+    "cat_kebersihan_toiletries",
+    "cat_gas_galon_lainnya",
+    "mode_normal",
+    "mode_hemat",
+    "mode_ada_tamu",
+    "mode_puasa_lebaran"
+  ],
+  "feature_count": 22,
+  "categories": [
+    "beras_sembako",
+    "bumbu_dapur",
+    "bahan_segar",
+    "minuman_camilan",
+    "kebersihan_toiletries",
+    "gas_galon_lainnya"
+  ],
+  "household_modes": [
+    "normal",
+    "hemat",
+    "ada_tamu",
+    "puasa_lebaran"
+  ],
+  "mode_multipliers": {
+    "normal": 1.0,
+    "hemat": 0.84,
+    "ada_tamu": 1.4,
+    "puasa_lebaran": 1.25
+  },
+  "bounds": {
+    "days_since_last_restock": [
+      0.0,
+      180.0
+    ],
+    "member_count": [
+      1.0,
+      15.0
+    ],
+    "stock_to_min_ratio": [
+      0.0,
+      20.0
+    ],
+    "naive_days_left_7d": [
+      0.0,
+      120.0
+    ],
+    "naive_days_left_30d": [
+      0.0,
+      120.0
+    ],
+    "usage_acceleration": [
+      0.1,
+      5.0
+    ],
+    "days_to_expiry": [
+      0.0,
+      180.0
+    ]
+  },
+  "cold_start_min_cycles": 3,
+  "metrics": {
+    "mae_days": 1.186,
+    "rmse_days": 1.907,
+    "r2": 0.9823
+  },
+  "all_candidates": {
+    "Ridge": {
+      "mae_days": 2.204,
+      "rmse_days": 3.493,
+      "r2": 0.9408
+    },
+    "RandomForestRegressor": {
+      "mae_days": 1.284,
+      "rmse_days": 2.204,
+      "r2": 0.9764
+    },
+    "GradientBoostingRegressor": {
+      "mae_days": 1.186,
+      "rmse_days": 1.907,
+      "r2": 0.9823
+    }
+  }
+}

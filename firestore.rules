@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Setiap perangkat wajib login (Google Sign-In atau Anonymous Auth)
+    // dan hanya bisa mengakses rumah yang terdaftar di memberUids atau bergabung dengan Kode Rumah.
+    match /households/{householdId} {
+      allow read, write: if request.auth != null
+        && (
+          !exists(/databases/$(database)/documents/households/$(householdId))
+          || request.auth.uid in resource.data.memberUids
+          || resource.data.openJoin == true
+        );
+
+      match /{subcollection}/{docId} {
+        allow read, write: if request.auth != null
+          && (
+            request.auth.uid in get(/databases/$(database)/documents/households/$(householdId)).data.memberUids
+            || get(/databases/$(database)/documents/households/$(householdId)).data.openJoin == true
+          );
+      }
+    }
+  }
+}

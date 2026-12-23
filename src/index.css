@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #FAF7F2;
+    color: #1F2937;
+    overscroll-behavior-y: contain;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+}
+
+/* Custom utility for comfortable thumb targets & safe bottom spacing */
+.tap-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.pb-nav-safe {
+  padding-bottom: calc(5.5rem + var(--safe-bottom));
+}
+
+.bottom-nav-safe {
+  padding-bottom: max(0.5rem, var(--safe-bottom));
+}
+
+/* Hide scrollbars cleanly for horizontal pill filters */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
