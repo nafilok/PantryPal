@@ -1,4 +1,4 @@
-# DapurIbu (PantryPal) — PWA Asisten Stok, Belanja & Menu AI Lokal
+# PantryPal — PWA Asisten Stok, Belanja & Menu AI Lokal
 
 Aplikasi Progressive Web App (PWA) ramah ibu rumah tangga di Indonesia untuk mencatat kebutuhan rumah tangga harian, menyinkronkan daftar belanja keluarga secara real-time, memantau pengeluaran bulanan, serta menjalankan **2 model AI buatan sendiri secara lokal & offline di browser HP** (`onnxruntime-web`):
 
