@@ -78,7 +78,6 @@ export function AnalitikTab({
   const diffPct =
     prevMonthSpend > 0 ? Math.round((diffRp / prevMonthSpend) * 100) : 0;
 
-  // Proporsi per kategori bulan ini
   const categoryBreakdown = useMemo(() => {
     const totals = new Map<CategoryId, number>();
     for (const c of CATEGORIES) totals.set(c.id, 0);
@@ -103,7 +102,6 @@ export function AnalitikTab({
       .sort((a, b) => b.amount - a.amount);
   }, [thisMonthKey, transactions]);
 
-  // Barang paling cepat habis / paling besar pengeluaran estimasi bulanan
   const fastestDepleting = useMemo(() => {
     return [...predictions]
       .map((p) => {
@@ -125,7 +123,6 @@ export function AnalitikTab({
     monthlyTotals.find((m) => m.ym === selectedMonth) ??
     monthlyTotals[monthlyTotals.length - 1];
 
-  // SVG Donut calculation
   const donutSegments = useMemo(() => {
     const total = categoryBreakdown.reduce((s, x) => s + x.amount, 0);
     if (total <= 0) return [];
@@ -148,84 +145,97 @@ export function AnalitikTab({
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-xl font-extrabold text-stone-900">Laporan Belanja & Stok</h2>
-        <p className="text-sm text-stone-500">
-          Pantau pengeluaran bulanan agar belanja keluarga makin terkendali
+        <h2 className="text-[22px] font-bold tracking-[-0.025em] text-[#14221C] leading-tight">
+          Analitik Pengeluaran
+        </h2>
+        <p className="text-[13px] text-[#55645C] mt-0.5">
+          Ringkasan belanja bulanan supaya keuangan rumah tetap tenang
         </p>
       </div>
 
       {/* Perbandingan Bulan Ini vs Bulan Lalu */}
-      <section className="bg-white rounded-3xl p-5 border border-stone-200 shadow-xs space-y-3">
+      <section className="card-elevated rounded-[24px] p-5 space-y-3.5">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-sm font-extrabold text-stone-700">
-            Bulan Ini vs {formatMonthLabelId(prevMonthKey)}
+          <span className="text-[13px] font-semibold text-[#55645C]">
+            Bulan ini vs {formatMonthLabelId(prevMonthKey)}
           </span>
           <span
-            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold ${
+            className={`inline-flex items-center gap-0.5 px-2.5 py-1 rounded-full text-[11.5px] font-semibold num-tabular ${
               diffRp <= 0
-                ? 'bg-emerald-100 text-emerald-800'
-                : 'bg-rose-100 text-rose-700'
+                ? 'bg-[#EAF7F0] text-[#157F4B]'
+                : 'bg-[#FDECEC] text-[#C4322B]'
             }`}
           >
             {diffRp <= 0 ? (
-              <ArrowDownRight className="w-4 h-4" />
+              <ArrowDownRight className="w-3.5 h-3.5" />
             ) : (
-              <ArrowUpRight className="w-4 h-4" />
+              <ArrowUpRight className="w-3.5 h-3.5" />
             )}
             {diffRp <= 0 ? 'Turun' : 'Naik'} {Math.abs(diffPct)}%
           </span>
         </div>
 
         <div className="grid grid-cols-2 gap-3">
-          <div className="bg-[#FAF7F2] rounded-2xl p-3.5">
-            <p className="text-xs font-bold text-stone-500">
-              Bulan Ini ({formatMonthLabelId(thisMonthKey)})
+          <div className="bg-[#F7F4EE] border border-[#ECE6DC] rounded-2xl p-3.5">
+            <p className="text-[11.5px] font-medium text-[#7C8A83]">
+              Bulan ini ({formatMonthLabelId(thisMonthKey)})
             </p>
-            <p className="text-xl font-black text-stone-900 mt-1">
+            <p className="text-[20px] font-bold tracking-[-0.025em] text-[#14221C] mt-1 num-tabular">
               {formatRupiah(thisMonthSpend)}
             </p>
           </div>
-          <div className="bg-[#FAF7F2] rounded-2xl p-3.5">
-            <p className="text-xs font-bold text-stone-500">
-              Bulan Lalu ({formatMonthLabelId(prevMonthKey)})
+          <div className="bg-[#F7F4EE] border border-[#ECE6DC] rounded-2xl p-3.5">
+            <p className="text-[11.5px] font-medium text-[#7C8A83]">
+              Bulan lalu ({formatMonthLabelId(prevMonthKey)})
             </p>
-            <p className="text-xl font-black text-stone-700 mt-1">
+            <p className="text-[20px] font-bold tracking-[-0.025em] text-[#55645C] mt-1 num-tabular">
               {formatRupiah(prevMonthSpend)}
             </p>
           </div>
         </div>
 
-        <p className="text-sm text-stone-700">
+        <p className="text-[13px] text-[#55645C] leading-relaxed">
           {diffRp <= 0 ? (
             <>
               Lebih hemat{' '}
-              <strong className="text-[#1B7A4E]">{formatRupiah(Math.abs(diffRp))}</strong> dibanding
-              bulan lalu. Pertahankan ya, Bu!
+              <span className="font-semibold text-[#157F4B] num-tabular">
+                {formatRupiah(Math.abs(diffRp))}
+              </span>{' '}
+              dibanding bulan lalu. Pertahankan ya, Bu.
             </>
           ) : (
             <>
               Selisih naik{' '}
-              <strong className="text-rose-700">{formatRupiah(diffRp)}</strong> dari bulan lalu.
+              <span className="font-semibold text-[#C4322B] num-tabular">
+                {formatRupiah(diffRp)}
+              </span>{' '}
+              dari bulan lalu.
             </>
           )}
         </p>
       </section>
 
-      {/* Grafik Tren Pengeluaran 4-6 Bulan Terakhir */}
-      <section className="bg-white rounded-3xl p-5 border border-stone-200 shadow-xs space-y-3">
+      {/* Grafik Tren Pengeluaran */}
+      <section className="card-elevated rounded-[24px] p-5 space-y-3.5">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <TrendingUp className="w-5 h-5 text-[#1B7A4E]" />
-            <h3 className="text-base font-extrabold text-stone-900">Tren Pengeluaran</h3>
+            <div className="w-8 h-8 rounded-xl bg-[#16382B]/10 text-[#16382B] flex items-center justify-center">
+              <TrendingUp className="w-4 h-4" />
+            </div>
+            <h3 className="text-[15.5px] font-bold tracking-[-0.015em] text-[#14221C]">
+              Tren pengeluaran
+            </h3>
           </div>
-          <div className="flex bg-stone-100 rounded-xl p-1">
+          <div className="flex bg-[#F2EDE4] rounded-xl p-1">
             {([4, 6] as const).map((n) => (
               <button
                 key={n}
                 type="button"
                 onClick={() => setMonthsRange(n)}
-                className={`px-3 py-1 rounded-lg text-xs font-bold ${
-                  monthsRange === n ? 'bg-white text-[#1B7A4E] shadow-xs' : 'text-stone-500'
+                className={`px-3 py-1 rounded-lg text-[11.5px] font-semibold transition ${
+                  monthsRange === n
+                    ? 'bg-white text-[#16382B] shadow-2xs'
+                    : 'text-[#55645C]'
                 }`}
               >
                 {n} Bln
@@ -235,24 +245,36 @@ export function AnalitikTab({
         </div>
 
         {highlightedMonth && (
-          <div className="flex items-center justify-between bg-emerald-50/70 rounded-2xl px-3.5 py-2 text-sm">
-            <span className="font-bold text-emerald-900">
+          <div className="flex items-center justify-between bg-[#F7F4EE] border border-[#ECE6DC] rounded-xl px-3.5 py-2.5 text-[13px]">
+            <span className="font-medium text-[#55645C]">
               Bulan {highlightedMonth.label}
             </span>
-            <span className="font-black text-[#1B7A4E]">
+            <span className="font-bold text-[#16382B] num-tabular">
               {formatRupiah(highlightedMonth.total)}
             </span>
           </div>
         )}
 
-        {/* Responsive Accessible SVG Bar Chart */}
-        <div className="w-full pt-2">
+        <div className="w-full pt-1">
           <svg
-            viewBox="0 0 360 190"
+            viewBox="0 0 360 192"
             className="w-full h-auto overflow-visible"
             role="img"
             aria-label="Grafik tren pengeluaran bulanan"
           >
+            {/* Grid horizontal halus */}
+            {[0.25, 0.5, 0.75, 1].map((ratio) => (
+              <line
+                key={ratio}
+                x1="12"
+                x2="348"
+                y1={150 - ratio * 125}
+                y2={150 - ratio * 125}
+                stroke="#ECE7DD"
+                strokeWidth="1"
+              />
+            ))}
+
             {/* Garis batas anggaran */}
             {settings.monthlyBudget > 0 && (
               <>
@@ -261,17 +283,17 @@ export function AnalitikTab({
                   x2="348"
                   y1={150 - (settings.monthlyBudget / chartMax) * 125}
                   y2={150 - (settings.monthlyBudget / chartMax) * 125}
-                  stroke="#D97706"
+                  stroke="#D9633B"
                   strokeWidth="1.5"
-                  strokeDasharray="5 4"
+                  strokeDasharray="4 4"
                 />
                 <text
                   x="348"
-                  y={145 - (settings.monthlyBudget / chartMax) * 125}
+                  y={144 - (settings.monthlyBudget / chartMax) * 125}
                   textAnchor="end"
-                  className="fill-amber-700 text-[10px] font-bold"
+                  className="fill-[#A63F1E] text-[9.5px] font-semibold"
                 >
-                  Anggaran {formatCompactRupiah(settings.monthlyBudget)}
+                  Target {formatCompactRupiah(settings.monthlyBudget)}
                 </text>
               </>
             )}
@@ -301,18 +323,18 @@ export function AnalitikTab({
                     fill={
                       isOver
                         ? isSelected
-                          ? '#DC2626'
-                          : '#F87171'
+                          ? '#C4322B'
+                          : '#E69995'
                         : isSelected
-                          ? '#1B7A4E'
-                          : '#86EFAC'
+                          ? '#16382B'
+                          : '#B9CEC3'
                     }
                   />
                   <text
                     x={cx}
-                    y={y - 6}
+                    y={y - 7}
                     textAnchor="middle"
-                    className="fill-stone-700 text-[10px] font-bold"
+                    className="fill-[#55645C] text-[9.5px] font-semibold"
                   >
                     {m.total > 0 ? formatCompactRupiah(m.total) : '0'}
                   </text>
@@ -321,7 +343,7 @@ export function AnalitikTab({
                     y={172}
                     textAnchor="middle"
                     className={`text-[11px] ${
-                      isSelected ? 'fill-stone-900 font-extrabold' : 'fill-stone-500 font-semibold'
+                      isSelected ? 'fill-[#14221C] font-bold' : 'fill-[#7C8A83] font-medium'
                     }`}
                   >
                     {m.label}
@@ -333,19 +355,18 @@ export function AnalitikTab({
         </div>
       </section>
 
-      {/* Proporsi Pengeluaran per Kategori Bulan Ini */}
-      <section className="bg-white rounded-3xl p-5 border border-stone-200 shadow-xs space-y-4">
-        <h3 className="text-base font-extrabold text-stone-900">
-          Pengeluaran per Kategori Bulan Ini
+      {/* Proporsi Pengeluaran per Kategori */}
+      <section className="card-elevated rounded-[24px] p-5 space-y-4">
+        <h3 className="text-[15.5px] font-bold tracking-[-0.015em] text-[#14221C]">
+          Pengeluaran per kategori bulan ini
         </h3>
 
         {categoryBreakdown.length === 0 ? (
-          <p className="text-sm text-stone-500 text-center py-4">
+          <p className="text-[13px] text-[#55645C] text-center py-4">
             Belum ada catatan belanja di bulan ini.
           </p>
         ) : (
           <div className="flex flex-col sm:flex-row items-center gap-5">
-            {/* Donut SVG */}
             <div className="relative w-36 h-36 shrink-0">
               <svg viewBox="0 0 140 140" className="w-full h-full -rotate-90">
                 <circle
@@ -353,8 +374,8 @@ export function AnalitikTab({
                   cy="70"
                   r="52"
                   fill="none"
-                  stroke="#F5F5F4"
-                  strokeWidth="20"
+                  stroke="#F2EDE4"
+                  strokeWidth="18"
                 />
                 {donutSegments.map((seg) => (
                   <circle
@@ -364,36 +385,37 @@ export function AnalitikTab({
                     r="52"
                     fill="none"
                     stroke={seg.meta.color}
-                    strokeWidth="20"
+                    strokeWidth="18"
                     strokeDasharray={seg.dashArray}
                     strokeDashoffset={seg.dashOffset}
                   />
                 ))}
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                <span className="text-[11px] font-bold text-stone-400">Total</span>
-                <span className="text-sm font-black text-stone-900">
+                <span className="text-[11px] font-medium text-[#7C8A83]">Total</span>
+                <span className="text-[14px] font-bold text-[#14221C] num-tabular">
                   {formatCompactRupiah(thisMonthSpend)}
                 </span>
               </div>
             </div>
 
-            {/* Legend & Progress Bars */}
-            <div className="flex-1 w-full space-y-2.5">
+            <div className="flex-1 w-full space-y-3">
               {categoryBreakdown.map((seg) => (
-                <div key={seg.meta.id} className="space-y-1">
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="font-bold text-stone-800">
+                <div key={seg.meta.id} className="space-y-1.5">
+                  <div className="flex items-center justify-between text-[13px]">
+                    <span className="font-medium text-[#14221C]">
                       {seg.meta.emoji} {seg.meta.shortLabel}
                     </span>
-                    <span className="font-extrabold text-stone-900">
+                    <span className="font-semibold text-[#14221C] num-tabular">
                       {formatRupiah(seg.amount)}{' '}
-                      <span className="text-xs font-semibold text-stone-500">({seg.pct}%)</span>
+                      <span className="text-[11.5px] font-medium text-[#7C8A83]">
+                        ({seg.pct}%)
+                      </span>
                     </span>
                   </div>
-                  <div className="w-full h-2 rounded-full bg-stone-100 overflow-hidden">
+                  <div className="w-full h-2 rounded-full bg-[#EFEAE1] overflow-hidden">
                     <div
-                      className="h-full rounded-full"
+                      className="h-full rounded-full transition-all duration-300"
                       style={{ width: `${seg.pct}%`, backgroundColor: seg.meta.color }}
                     />
                   </div>
@@ -404,41 +426,43 @@ export function AnalitikTab({
         )}
       </section>
 
-      {/* Barang Paling Cepat Habis / Paling Besar Biaya Bulanan */}
-      <section className="bg-white rounded-3xl p-5 border border-stone-200 shadow-xs space-y-3">
+      {/* Barang Paling Cepat Habis */}
+      <section className="card-elevated rounded-[24px] p-5 space-y-3">
         <div className="flex items-center gap-2">
-          <Flame className="w-5 h-5 text-orange-600" />
-          <h3 className="text-base font-extrabold text-stone-900">
-            Barang Paling Cepat Habis & Terbesar Biayanya
+          <div className="w-8 h-8 rounded-xl bg-[#FDF0EB] text-[#D9633B] flex items-center justify-center">
+            <Flame className="w-4 h-4" />
+          </div>
+          <h3 className="text-[15.5px] font-bold tracking-[-0.015em] text-[#14221C]">
+            Barang terbesar biayanya
           </h3>
         </div>
 
-        <div className="space-y-2.5">
+        <div className="space-y-2">
           {fastestDepleting.map(({ pred, monthlyRateCost }, idx) => {
             const cat = CATEGORY_MAP[pred.item.category];
             return (
               <div
                 key={pred.item.id}
-                className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#FAF7F2]"
+                className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#F7F4EE] border border-[#ECE6DC]"
               >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="w-7 h-7 rounded-xl bg-white border border-stone-200 text-xs font-black text-stone-700 flex items-center justify-center shrink-0">
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="w-7 h-7 rounded-lg bg-white border border-[#E5DFD5] text-[12px] font-bold text-[#16382B] num-tabular flex items-center justify-center shrink-0">
                     {idx + 1}
                   </span>
                   <div className="min-w-0">
-                    <p className="font-extrabold text-stone-900 text-sm truncate">
+                    <p className="font-semibold text-[#14221C] text-[13.5px] truncate">
                       {cat.emoji} {pred.item.name}
                     </p>
-                    <p className="text-xs text-stone-500">
-                      Pemakaian ±{formatQuantity(Math.max(pred.avgDailyUsage7d, pred.avgDailyUsage30d) * 7, pred.item.unit)}/minggu
+                    <p className="text-[11.5px] text-[#55645C] num-tabular">
+                      ±{formatQuantity(Math.max(pred.avgDailyUsage7d, pred.avgDailyUsage30d) * 7, pred.item.unit)}/minggu
                     </p>
                   </div>
                 </div>
                 <div className="text-right shrink-0">
-                  <p className="text-sm font-black text-stone-900">
+                  <p className="text-[13.5px] font-bold text-[#14221C] num-tabular">
                     {formatRupiah(monthlyRateCost)}
                   </p>
-                  <p className="text-[11px] font-semibold text-stone-500">per bulan</p>
+                  <p className="text-[11px] font-medium text-[#7C8A83]">per bulan</p>
                 </div>
               </div>
             );
@@ -447,30 +471,34 @@ export function AnalitikTab({
       </section>
 
       {/* Riwayat Belanja Terbaru */}
-      <section className="bg-white rounded-3xl p-5 border border-stone-200 shadow-xs space-y-3">
+      <section className="card-elevated rounded-[24px] p-5 space-y-3">
         <div className="flex items-center gap-2">
-          <Receipt className="w-5 h-5 text-[#1B7A4E]" />
-          <h3 className="text-base font-extrabold text-stone-900">Catatan Belanja Terbaru</h3>
+          <div className="w-8 h-8 rounded-xl bg-[#EAF7F0] text-[#157F4B] flex items-center justify-center">
+            <Receipt className="w-4 h-4" />
+          </div>
+          <h3 className="text-[15.5px] font-bold tracking-[-0.015em] text-[#14221C]">
+            Catatan belanja terbaru
+          </h3>
         </div>
 
         {transactions.length === 0 ? (
-          <p className="text-sm text-stone-500">Belum ada riwayat transaksi belanja.</p>
+          <p className="text-[13px] text-[#55645C]">Belum ada riwayat transaksi belanja.</p>
         ) : (
-          <div className="space-y-2.5">
+          <div className="divide-y divide-[#EFEAE1]">
             {transactions.slice(0, 6).map((tx) => (
               <div
                 key={tx.id}
-                className="p-3.5 rounded-2xl border border-stone-200 flex items-center justify-between gap-2"
+                className="py-3 first:pt-1 last:pb-1 flex items-center justify-between gap-3"
               >
                 <div className="min-w-0">
-                  <p className="font-extrabold text-stone-900 text-sm truncate">
+                  <p className="font-semibold text-[#14221C] text-[14px] truncate">
                     {tx.storeName}
                   </p>
-                  <p className="text-xs text-stone-500 mt-0.5">
+                  <p className="text-[12px] text-[#7C8A83] mt-0.5 num-tabular">
                     {formatShortDateId(tx.date)} • {tx.items.length} jenis barang
                   </p>
                 </div>
-                <p className="font-black text-[#1B7A4E] text-base shrink-0">
+                <p className="font-bold text-[#16382B] text-[15px] num-tabular shrink-0">
                   {formatRupiah(tx.totalAmount)}
                 </p>
               </div>

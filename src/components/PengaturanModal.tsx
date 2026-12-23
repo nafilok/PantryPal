@@ -97,7 +97,7 @@ export function PengaturanModal({
   };
 
   const handleShareCodeWa = () => {
-    const msg = `Halo! Ini Kode Rumah DapurIbu kita: *${householdId}*\nMasukkan kode ini di menu Pengaturan -> Gabung Rumah agar stok & daftar belanja kita tersinkron otomatis.`;
+    const msg = `Halo! Ini Kode Rumah PantryPal kita: *${householdId}*\nMasukkan kode ini di menu Pengaturan -> Gabung Rumah agar stok & daftar belanja kita tersinkron otomatis.`;
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
   };
 
@@ -111,18 +111,24 @@ export function PengaturanModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div className="bg-[#FAF7F2] w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl p-5 shadow-xl space-y-5">
+    <div className="fixed inset-0 z-50 bg-[#0F1F18]/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div className="bg-[#F7F4EE] w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-t-[28px] sm:rounded-[28px] px-5 pt-3 pb-6 shadow-2xl space-y-4 animate-sheet-up">
+        <div className="w-10 h-1 rounded-full bg-[#CFC7BA] mx-auto sm:hidden" />
+
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-xl font-extrabold text-stone-900">Pengaturan Rumah</h2>
-            <p className="text-xs text-stone-500">Anggaran, sinkronisasi keluarga & ekspor data AI</p>
+            <h2 className="text-[20px] font-bold tracking-[-0.025em] text-[#14221C]">
+              Pengaturan PantryPal
+            </h2>
+            <p className="text-[12px] text-[#55645C] mt-0.5">
+              Anggaran, sinkronisasi keluarga & ekspor data AI
+            </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup Pengaturan"
-            className="tap-target p-2 rounded-xl bg-white border border-stone-200"
+            className="w-10 h-10 rounded-full bg-white border border-[#E8E2D8] flex items-center justify-center text-[#55645C]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -131,26 +137,32 @@ export function PengaturanModal({
         {/* 1. Profil Rumah & Anggaran */}
         <form
           onSubmit={handleSaveProfile}
-          className="bg-white rounded-3xl p-4 border border-stone-200 space-y-4"
+          className="card-elevated rounded-[24px] p-4 space-y-4"
         >
-          <div className="flex items-center gap-2">
-            <Home className="w-5 h-5 text-[#1B7A4E]" />
-            <h3 className="font-extrabold text-stone-900 text-base">Profil & Anggaran Bulanan</h3>
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-xl bg-[#16382B]/10 text-[#16382B] flex items-center justify-center">
+              <Home className="w-4 h-4" />
+            </div>
+            <h3 className="font-bold text-[#14221C] text-[15px] tracking-[-0.015em]">
+              Profil & anggaran bulanan
+            </h3>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-stone-700 mb-1">Nama Rumah</label>
+            <label className="block text-[12px] font-semibold text-[#55645C] mb-1">
+              Nama rumah
+            </label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full min-h-[46px] px-3.5 rounded-2xl bg-[#FAF7F2] border border-stone-200 text-base font-bold"
+              className="w-full min-h-[46px] px-3.5 rounded-xl bg-[#F7F4EE] border border-[#E8E2D8] text-[15px] font-semibold text-[#14221C] focus:outline-none focus:border-[#16382B]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-stone-700 mb-1">
-              Target Anggaran Belanja per Bulan (Rp)
+            <label className="block text-[12px] font-semibold text-[#55645C] mb-1">
+              Target anggaran belanja per bulan (Rp)
             </label>
             <input
               type="number"
@@ -158,28 +170,28 @@ export function PengaturanModal({
               min="100000"
               value={budget}
               onChange={(e) => setBudget(Number(e.target.value))}
-              className="w-full min-h-[46px] px-3.5 rounded-2xl bg-[#FAF7F2] border border-stone-200 text-base font-black text-[#1B7A4E]"
+              className="w-full min-h-[46px] px-3.5 rounded-xl bg-[#F7F4EE] border border-[#E8E2D8] text-[16px] font-bold text-[#16382B] num-tabular focus:outline-none focus:border-[#16382B]"
             />
           </div>
 
-          <div className="flex items-center justify-between bg-[#FAF7F2] rounded-2xl p-3">
+          <div className="flex items-center justify-between bg-[#F7F4EE] border border-[#ECE6DC] rounded-2xl p-3">
             <div>
-              <p className="text-sm font-bold text-stone-800">Jumlah Anggota di Rumah</p>
-              <p className="text-xs text-stone-500">Mempengaruhi perkiraan kecepatan stok habis</p>
+              <p className="text-[13.5px] font-semibold text-[#14221C]">Anggota di rumah</p>
+              <p className="text-[11.5px] text-[#7C8A83]">Mempengaruhi estimasi stok habis</p>
             </div>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setMembers((m) => Math.max(1, m - 1))}
-                className="w-10 h-10 rounded-xl bg-white border border-stone-200 flex items-center justify-center"
+                className="w-9 h-9 rounded-xl bg-white border border-[#E5DFD5] flex items-center justify-center text-[#14221C]"
               >
                 <Minus className="w-4 h-4" />
               </button>
-              <span className="w-7 text-center font-black text-lg">{members}</span>
+              <span className="w-7 text-center font-bold text-[17px] num-tabular">{members}</span>
               <button
                 type="button"
                 onClick={() => setMembers((m) => Math.min(15, m + 1))}
-                className="w-10 h-10 rounded-xl bg-white border border-stone-200 flex items-center justify-center"
+                className="w-9 h-9 rounded-xl bg-[#16382B] text-[#FAF7F1] flex items-center justify-center"
               >
                 <Plus className="w-4 h-4" />
               </button>
@@ -187,8 +199,8 @@ export function PengaturanModal({
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-stone-700 mb-1.5">
-              Target Stok Aman Saat Belanja Bulanan
+            <label className="block text-[12px] font-semibold text-[#55645C] mb-1.5">
+              Target stok aman saat belanja bulanan
             </label>
             <div className="grid grid-cols-3 gap-2">
               {[14, 21, 30].map((d) => (
@@ -196,21 +208,21 @@ export function PengaturanModal({
                   key={d}
                   type="button"
                   onClick={() => setHorizonDays(d)}
-                  className={`min-h-[44px] rounded-xl border text-sm font-bold ${
+                  className={`min-h-[42px] rounded-xl border text-[13px] font-semibold num-tabular transition ${
                     horizonDays === d
-                      ? 'bg-[#1B7A4E] text-white border-[#1B7A4E]'
-                      : 'bg-white text-stone-700 border-stone-200'
+                      ? 'bg-[#16382B] text-[#FAF7F1] border-[#16382B]'
+                      : 'bg-white text-[#55645C] border-[#E8E2D8]'
                   }`}
                 >
-                  {d} Hari
+                  {d} hari
                 </button>
               ))}
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-stone-700 mb-1.5">
-              Kondisi Rumah Bulan Ini
+            <label className="block text-[12px] font-semibold text-[#55645C] mb-1.5">
+              Kondisi rumah bulan ini
             </label>
             <div className="grid grid-cols-2 gap-2">
               {HOUSEHOLD_MODES.map((m) => (
@@ -218,10 +230,10 @@ export function PengaturanModal({
                   key={m.id}
                   type="button"
                   onClick={() => onUpdateSettings({ householdMode: m.id })}
-                  className={`min-h-[44px] px-3 rounded-xl border text-left text-xs font-bold flex items-center gap-1.5 ${
+                  className={`min-h-[42px] px-3 rounded-xl border text-left text-[12.5px] font-semibold flex items-center gap-2 transition ${
                     settings.householdMode === m.id
-                      ? 'bg-stone-900 text-white border-stone-900'
-                      : 'bg-white text-stone-700 border-stone-200'
+                      ? 'bg-[#16382B] text-[#FAF7F1] border-[#16382B]'
+                      : 'bg-white text-[#55645C] border-[#E8E2D8]'
                   }`}
                 >
                   <span>{m.emoji}</span>
@@ -233,42 +245,46 @@ export function PengaturanModal({
 
           <button
             type="submit"
-            className="w-full min-h-[48px] rounded-2xl bg-[#1B7A4E] text-white font-extrabold text-sm shadow-xs"
+            className="w-full min-h-[48px] rounded-xl bg-[#16382B] text-[#FAF7F1] font-semibold text-[14px] hover:bg-[#1E4D3B] active:scale-[0.99] transition"
           >
-            Simpan Pengaturan Rumah
+            Simpan Pengaturan
           </button>
         </form>
 
-        {/* 2. Sinkronisasi HP Ibu & HP Anak */}
-        <section className="bg-white rounded-3xl p-4 border border-stone-200 space-y-3">
-          <div className="flex items-center gap-2">
-            <Users className="w-5 h-5 text-[#1B7A4E]" />
-            <h3 className="font-extrabold text-stone-900 text-base">
-              Sinkronisasi Keluarga (HP Ibu & Anak)
+        {/* 2. Sinkronisasi Keluarga */}
+        <section className="card-elevated rounded-[24px] p-4 space-y-3">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-xl bg-[#EAF7F0] text-[#157F4B] flex items-center justify-center">
+              <Users className="w-4 h-4" />
+            </div>
+            <h3 className="font-bold text-[#14221C] text-[15px] tracking-[-0.015em]">
+              Sinkronisasi keluarga
             </h3>
           </div>
 
-          <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
-            <p className="text-xs font-bold text-emerald-800">Kode Rumah Saat Ini:</p>
-            <div className="flex items-center justify-between gap-2 mt-1">
-              <code className="text-xl font-black tracking-wider text-emerald-950">
+          <div className="bg-[#16382B] text-[#F5EFE2] rounded-2xl p-4 space-y-2.5">
+            <p className="text-[11.5px] font-medium text-[#C8DFD4]">
+              Kode Rumah saat ini
+            </p>
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <code className="text-[20px] font-bold tracking-[0.08em] text-[#FAF7F1] num-tabular">
                 {householdId}
               </code>
               <div className="flex gap-1.5">
                 <button
                   type="button"
                   onClick={handleCopyCode}
-                  className="min-h-[40px] px-3 rounded-xl bg-white border border-emerald-300 text-emerald-900 text-xs font-bold flex items-center gap-1"
+                  className="min-h-[38px] px-3 rounded-xl bg-white/15 hover:bg-white/20 text-[#FAF7F1] text-[12px] font-semibold flex items-center gap-1 transition"
                 >
-                  {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                  {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   {copied ? 'Disalin' : 'Salin'}
                 </button>
                 <button
                   type="button"
                   onClick={handleShareCodeWa}
-                  className="min-h-[40px] px-3 rounded-xl bg-[#16A34A] text-white text-xs font-bold flex items-center gap-1"
+                  className="min-h-[38px] px-3 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white text-[12px] font-semibold flex items-center gap-1 transition"
                 >
-                  <Share2 className="w-4 h-4" />
+                  <Share2 className="w-3.5 h-3.5" />
                   WA
                 </button>
               </div>
@@ -280,85 +296,87 @@ export function PengaturanModal({
               type="text"
               value={joinCode}
               onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
-              placeholder="Masukkan Kode Rumah lain (misal: RUMAH-AB12CD)"
-              className="flex-1 min-h-[44px] px-3 rounded-xl bg-[#FAF7F2] border border-stone-200 text-sm font-bold uppercase"
+              placeholder="Gabung Kode Rumah lain (RUMAH-...)"
+              className="flex-1 min-h-[44px] px-3.5 rounded-xl bg-[#F7F4EE] border border-[#E8E2D8] text-[13px] font-semibold uppercase focus:outline-none focus:border-[#16382B]"
             />
             <button
               type="submit"
-              className="min-h-[44px] px-4 rounded-xl bg-stone-900 text-white text-xs font-bold"
+              className="min-h-[44px] px-4 rounded-xl bg-[#16382B] text-[#FAF7F1] text-[12.5px] font-semibold"
             >
               Gabung
             </button>
           </form>
 
           {firebaseEnabled ? (
-            <div className="flex items-center justify-between pt-2 border-t border-stone-100">
-              <div className="text-xs text-stone-600">
+            <div className="flex items-center justify-between pt-2 border-t border-[#EFEAE1]">
+              <div className="text-[12px] text-[#55645C]">
                 {user && !user.isAnonymous ? (
                   <span>
                     Masuk sebagai <strong>{user.email ?? user.displayName}</strong>
                   </span>
                 ) : (
-                  <span>Sinkronisasi aktif (akses kode rumah otomatis)</span>
+                  <span>Sinkronisasi aktif dengan kode rumah</span>
                 )}
               </div>
               {user && !user.isAnonymous ? (
                 <button
                   type="button"
                   onClick={onLogout}
-                  className="px-3 py-2 rounded-xl bg-stone-100 text-stone-700 text-xs font-bold flex items-center gap-1"
+                  className="px-3 py-2 rounded-xl bg-[#F2EDE4] text-[#14221C] text-[12px] font-semibold flex items-center gap-1"
                 >
-                  <LogOut className="w-4 h-4" /> Keluar
+                  <LogOut className="w-3.5 h-3.5" /> Keluar
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={onLoginGoogle}
-                  className="px-3 py-2 rounded-xl bg-white border border-stone-300 text-stone-800 text-xs font-bold flex items-center gap-1"
+                  className="px-3 py-2 rounded-xl bg-white border border-[#E0D9CE] text-[#14221C] text-[12px] font-semibold flex items-center gap-1"
                 >
-                  <LogIn className="w-4 h-4" /> Masuk Google
+                  <LogIn className="w-3.5 h-3.5" /> Google
                 </button>
               )}
             </div>
           ) : (
-            <p className="text-xs text-stone-500 bg-stone-50 rounded-xl p-3 leading-relaxed">
-              Saat ini berjalan dalam <strong>Mode Lokal di HP ini</strong> (tetap 100% offline).
-              Untuk sinkronisasi real-time antar HP ibu & HP anak, isi variabel{' '}
-              <code>VITE_FIREBASE_*</code> dari proyek Firebase Spark gratis.
+            <p className="text-[12px] text-[#55645C] bg-[#F7F4EE] rounded-xl p-3 leading-relaxed">
+              Berjalan dalam <strong>Mode Lokal di HP ini</strong> (100% offline). Untuk
+              sinkronisasi antar HP keluarga, isi variabel <code>VITE_FIREBASE_*</code> dari
+              Firebase Spark gratis.
             </p>
           )}
         </section>
 
-        {/* 3. Menu Khusus Anak: Ekspor Data & Retraining AI */}
-        <section className="bg-white rounded-3xl p-4 border border-stone-200 space-y-3">
-          <div className="flex items-center gap-2">
-            <Cpu className="w-5 h-5 text-[#1B7A4E]" />
-            <h3 className="font-extrabold text-stone-900 text-base">
-              Ekspor Data & Model AI Lokal (Untuk Anak)
+        {/* 3. Ekspor Data & Retraining AI */}
+        <section className="card-elevated rounded-[24px] p-4 space-y-3">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-xl bg-[#FDF0EB] text-[#D9633B] flex items-center justify-center">
+              <Cpu className="w-4 h-4" />
+            </div>
+            <h3 className="font-bold text-[#14221C] text-[15px] tracking-[-0.015em]">
+              Ekspor data & model AI lokal
             </h3>
           </div>
 
-          <div className="bg-[#FAF7F2] rounded-2xl p-3 text-xs space-y-1.5 text-stone-700">
-            <div className="flex justify-between">
-              <span>Model Prediksi Stok (ONNX):</span>
-              <span className="font-bold text-[#1B7A4E]">
+          <div className="bg-[#F7F4EE] border border-[#ECE6DC] rounded-2xl p-3.5 text-[12px] space-y-1.5 text-[#55645C]">
+            <div className="flex justify-between gap-2">
+              <span>Prediksi stok (ONNX)</span>
+              <span className="font-semibold text-[#157F4B] text-right">
                 {aiStatus.depletionModelLoaded
-                  ? `Aktif v${aiStatus.depletionModelVersion} (${aiStatus.depletionAlgorithm})`
+                  ? `v${aiStatus.depletionModelVersion} • ${aiStatus.depletionAlgorithm}`
                   : aiStatus.depletionAlgorithm}
               </span>
             </div>
-            <div className="flex justify-between">
-              <span>Model Saran Menu (ONNX):</span>
-              <span className="font-bold text-[#1B7A4E]">
+            <div className="flex justify-between gap-2">
+              <span>Saran menu (ONNX)</span>
+              <span className="font-semibold text-[#157F4B] text-right">
                 {aiStatus.menuModelLoaded
-                  ? `Aktif v${aiStatus.menuModelVersion} (${aiStatus.menuAlgorithm})`
+                  ? `v${aiStatus.menuModelVersion} • ${aiStatus.menuAlgorithm}`
                   : aiStatus.menuAlgorithm}
               </span>
             </div>
-            <div className="flex justify-between">
-              <span>Data terkumpul untuk latih ulang:</span>
-              <span className="font-bold">
-                {stockLogsCount} log stok • {menuFeedbackCount} respons menu
+            <div className="flex justify-between gap-2 num-tabular">
+              <span>Data siap latih ulang</span>
+              <span className="font-semibold text-[#14221C]">
+                {stockLogsCount} log • {menuFeedbackCount} menu
               </span>
             </div>
           </div>
@@ -369,10 +387,10 @@ export function PengaturanModal({
               exportFullJsonBundle(buildExportBundle());
               onNotify('Paket data lengkap (JSON) berhasil diunduh!');
             }}
-            className="w-full min-h-[48px] px-4 rounded-2xl bg-stone-900 text-white font-extrabold text-sm flex items-center justify-center gap-2 active:scale-[0.99]"
+            className="w-full min-h-[48px] px-4 rounded-xl bg-[#16382B] text-[#FAF7F1] font-semibold text-[13.5px] flex items-center justify-center gap-2 hover:bg-[#1E4D3B] active:scale-[0.99] transition"
           >
             <Download className="w-4 h-4" />
-            Ekspor Data Lengkap (JSON) untuk Retraining
+            Ekspor Data Lengkap (JSON)
           </button>
 
           <div className="grid grid-cols-3 gap-2">
@@ -382,9 +400,9 @@ export function PengaturanModal({
                 exportStockLogsCsv(buildExportBundle());
                 onNotify('CSV Log Stok diunduh');
               }}
-              className="min-h-[42px] px-2 rounded-xl bg-white border border-stone-300 text-stone-800 text-xs font-bold"
+              className="min-h-[40px] px-2 rounded-xl bg-white border border-[#E0D9CE] text-[#14221C] text-[12px] font-semibold"
             >
-              CSV Log Stok
+              CSV Stok
             </button>
             <button
               type="button"
@@ -392,7 +410,7 @@ export function PengaturanModal({
                 exportTransactionsCsv(buildExportBundle());
                 onNotify('CSV Transaksi diunduh');
               }}
-              className="min-h-[42px] px-2 rounded-xl bg-white border border-stone-300 text-stone-800 text-xs font-bold"
+              className="min-h-[40px] px-2 rounded-xl bg-white border border-[#E0D9CE] text-[#14221C] text-[12px] font-semibold"
             >
               CSV Belanja
             </button>
@@ -402,7 +420,7 @@ export function PengaturanModal({
                 exportMenuFeedbackCsv(buildExportBundle());
                 onNotify('CSV Menu diunduh');
               }}
-              className="min-h-[42px] px-2 rounded-xl bg-white border border-stone-300 text-stone-800 text-xs font-bold"
+              className="min-h-[40px] px-2 rounded-xl bg-white border border-[#E0D9CE] text-[#14221C] text-[12px] font-semibold"
             >
               CSV Menu
             </button>
@@ -420,10 +438,10 @@ export function PengaturanModal({
                 onNotify('Data contoh dapur Indonesia dimuat ulang');
               }
             }}
-            className="w-full min-h-[44px] px-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold flex items-center justify-center gap-1.5"
+            className="w-full min-h-[42px] px-3 rounded-xl bg-[#FDECEC] border border-[#F9C9C7] text-[#C4322B] text-[12px] font-semibold flex items-center justify-center gap-1.5"
           >
-            <RefreshCcw className="w-4 h-4" />
-            Muat Ulang Data Contoh Dapur Indonesia
+            <RefreshCcw className="w-3.5 h-3.5" />
+            Muat Ulang Data Contoh
           </button>
         </section>
       </div>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PantryPal Logo">
+  <rect width="512" height="512" fill="#16382B" />
+  <!-- Terracotta bowl resting on the center shelf -->
+  <path d="M161 174 H351 A95 95 0 0 1 256 268 A95 95 0 0 1 161 174 Z" fill="#D8633B" />
+  <!-- Cream sprout leaves & stem inside the bowl -->
+  <path d="M256 268 V220 C256 196 276 184 300 186 C300 212 282 228 256 226 Z" fill="#F4EFE2" />
+  <path d="M256 268 V220 C256 196 236 184 212 186 C212 212 230 228 256 226 Z" fill="#F4EFE2" />
+  <rect x="251" y="216" width="10" height="52" rx="4" fill="#F4EFE2" />
+  <!-- Arch cabinet outline -->
+  <path
+    d="M110 426 V246 C110 138 175 76 256 76 C337 76 402 138 402 246 V426 Z"
+    fill="none"
+    stroke="#F4EFE2"
+    stroke-width="26"
+    stroke-linejoin="miter"
+  />
+  <!-- Center shelf bar -->
+  <rect x="110" y="256" width="292" height="26" fill="#F4EFE2" />
+  <!-- Bottom jars -->
+  <g fill="#F4EFE2">
+    <!-- Left jar -->
+    <rect x="160" y="311" width="70" height="16" rx="8" />
+    <rect x="148" y="332" width="94" height="84" rx="22" />
+    <!-- Right jar -->
+    <rect x="282" y="311" width="70" height="16" rx="8" />
+    <rect x="270" y="332" width="94" height="84" rx="22" />
+  </g>
+</svg>

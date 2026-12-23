@@ -11,6 +11,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: [
+        'icons/pantrypal-logo.svg',
         'icons/icon-192.png',
         'icons/icon-512.png',
         'icons/apple-touch-icon.png',
@@ -20,12 +21,12 @@ export default defineConfig({
         'models/menu_feature_config.json',
       ],
       manifest: {
-        name: 'DapurIbu — Asisten Stok & Belanja Rumah',
-        short_name: 'DapurIbu',
+        name: 'PantryPal — Asisten Stok & Belanja Rumah',
+        short_name: 'PantryPal',
         description:
           'Aplikasi pencatat stok dapur, daftar belanja keluarga, dan rekomendasi masakan pintar yang berjalan offline.',
-        theme_color: '#1B7A4E',
-        background_color: '#FAF7F2',
+        theme_color: '#16382B',
+        background_color: '#F7F4EE',
         display: 'standalone',
         orientation: 'portrait',
         lang: 'id',
@@ -48,10 +49,38 @@ export default defineConfig({
       },
       workbox: {
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,json,onnx,wasm,mjs}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg,json,onnx,wasm,mjs}'],
         globIgnores: ['**/assets/ort-wasm-*.wasm'],
         cleanupOutdatedCaches: true,
         runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'pantrypal-google-fonts-css-v1',
+              expiration: {
+                maxEntries: 8,
+                maxAgeSeconds: 60 * 60 * 24 * 365,
+              },
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
+            },
+          },
+          {
+            urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'pantrypal-google-fonts-woff-v1',
+              expiration: {
+                maxEntries: 16,
+                maxAgeSeconds: 60 * 60 * 24 * 365,
+              },
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
+            },
+          },
           {
             urlPattern: /\/models\/.*\.(onnx|json)$/,
             handler: 'CacheFirst',

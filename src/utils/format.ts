@@ -240,6 +240,6 @@ export function buildWhatsAppShoppingText(
   if (totalEst > 0) {
     lines.push(`💰 *Perkiraan Total: ${formatRupiah(totalEst)}*`);
   }
-  lines.push('_Dibuat otomatis dari DapurIbu_');
+  lines.push('_Dibuat otomatis dengan PantryPal_');
   return lines.join('\n');
 }

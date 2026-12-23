@@ -1,6 +1,7 @@
 import {
   Clock,
   Minus,
+  PackageOpen,
   Pencil,
   Plus,
   Search,
@@ -52,6 +53,14 @@ const EMPTY_FORM: UpsertItemInput = {
   expiryDate: '',
 };
 
+const STATUS_FILTER_OPTIONS: { id: StokQuickFilter; label: string; dotColor?: string }[] = [
+  { id: 'semua', label: 'Semua' },
+  { id: 'habis', label: 'Habis', dotColor: 'bg-[#C4322B]' },
+  { id: 'menipis', label: 'Menipis', dotColor: 'bg-[#D97706]' },
+  { id: 'kedaluwarsa', label: 'Hampir Layu', dotColor: 'bg-[#D9633B]' },
+  { id: 'aman', label: 'Aman', dotColor: 'bg-[#157F4B]' },
+];
+
 export function StokTab({
   items,
   predictions,
@@ -69,7 +78,6 @@ export function StokTab({
   const [form, setForm] = useState<UpsertItemInput>(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
 
-  // Sync jika user mengklik kartu status dari Beranda
   const activeStatusFilter =
     initialStatusFilter !== 'semua' ? initialStatusFilter : statusFilter;
 
@@ -163,57 +171,51 @@ export function StokTab({
 
   return (
     <div className="space-y-4">
-      {/* Header + Tambah */}
-      <div className="flex items-center justify-between gap-2">
+      {/* Header */}
+      <div className="flex items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-extrabold text-stone-900">Stok Kebutuhan Rumah</h2>
-          <p className="text-sm text-stone-500">
-            Tekan tombol <strong>−</strong> atau <strong>+</strong> untuk catat cepat
+          <h2 className="text-[22px] font-bold tracking-[-0.025em] text-[#14221C] leading-tight">
+            Stok Dapur
+          </h2>
+          <p className="text-[13px] text-[#55645C] mt-0.5">
+            Ketuk tombol − atau + untuk catat pemakaian cepat
           </p>
         </div>
         <button
           type="button"
           onClick={openAddModal}
-          className="tap-target px-4 py-2.5 rounded-2xl bg-[#1B7A4E] text-white font-bold text-sm shadow-xs hover:bg-[#15633E] active:scale-95 transition flex items-center gap-1.5 shrink-0"
+          className="tap-target px-4 py-2.5 rounded-full bg-[#16382B] text-[#FAF7F1] font-semibold text-[14px] shadow-[0_4px_14px_-4px_rgba(22,56,43,0.45)] hover:bg-[#1E4D3B] active:scale-95 transition flex items-center gap-1.5 shrink-0"
         >
-          <Plus className="w-5 h-5" />
-          Barang
+          <Plus className="w-[18px] h-[18px] stroke-[2.5]" />
+          Tambah
         </button>
       </div>
 
       {/* Pencarian */}
       <div className="relative">
-        <Search className="w-5 h-5 text-stone-400 absolute left-4 top-1/2 -translate-y-1/2" />
+        <Search className="w-[19px] h-[19px] text-[#7C8A83] absolute left-4 top-1/2 -translate-y-1/2" />
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Cari beras, minyak, telur, sabun..."
-          className="w-full min-h-[48px] pl-11 pr-10 py-3 rounded-2xl bg-white border border-stone-200 text-base text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#1B7A4E]"
+          className="w-full min-h-[48px] pl-11 pr-11 py-3 rounded-2xl bg-white border border-[#E8E2D8] shadow-[0_1px_2px_rgba(22,56,43,0.03)] text-[15px] text-[#14221C] placeholder:text-[#8E9A94] focus:outline-none focus:border-[#16382B] focus:ring-2 focus:ring-[#16382B]/15 transition"
         />
         {search && (
           <button
             type="button"
             onClick={() => setSearch('')}
             aria-label="Hapus pencarian"
-            className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-stone-400 hover:text-stone-700"
+            className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-full text-[#7C8A83] hover:text-[#14221C]"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         )}
       </div>
 
-      {/* Filter Status Cepat */}
-      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-        {(
-          [
-            { id: 'semua', label: 'Semua' },
-            { id: 'habis', label: '🔴 Habis' },
-            { id: 'menipis', label: '🟡 Menipis' },
-            { id: 'kedaluwarsa', label: '⏰ Hampir Basi' },
-            { id: 'aman', label: '🟢 Aman' },
-          ] as { id: StokQuickFilter; label: string }[]
-        ).map((f) => {
+      {/* Filter Status (dot warna semantik) */}
+      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        {STATUS_FILTER_OPTIONS.map((f) => {
           const active = activeStatusFilter === f.id;
           return (
             <button
@@ -223,13 +225,18 @@ export function StokTab({
                 onClearInitialFilter();
                 setStatusFilter(f.id);
               }}
-              className={`min-h-[40px] px-3.5 py-2 rounded-full text-sm font-bold whitespace-nowrap border transition ${
+              className={`min-h-[38px] px-3.5 py-1.5 rounded-full text-[13px] font-semibold whitespace-nowrap border transition flex items-center gap-1.5 ${
                 active
-                  ? 'bg-stone-900 text-white border-stone-900'
-                  : 'bg-white text-stone-700 border-stone-200'
+                  ? 'bg-[#16382B] text-[#FAF7F1] border-[#16382B]'
+                  : 'bg-white text-[#55645C] border-[#E8E2D8] hover:border-[#CFC6B8]'
               }`}
             >
-              {f.label}
+              {f.dotColor && (
+                <span
+                  className={`w-2 h-2 rounded-full ${active ? 'bg-[#F4EFE2]' : f.dotColor}`}
+                />
+              )}
+              <span>{f.label}</span>
             </button>
           );
         })}
@@ -240,13 +247,13 @@ export function StokTab({
         <button
           type="button"
           onClick={() => setSelectedCategory('semua')}
-          className={`min-h-[40px] px-3.5 py-2 rounded-2xl text-sm font-bold whitespace-nowrap border transition ${
+          className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-[13px] font-semibold whitespace-nowrap border transition ${
             selectedCategory === 'semua'
-              ? 'bg-[#1B7A4E] text-white border-[#1B7A4E]'
-              : 'bg-white text-stone-700 border-stone-200'
+              ? 'bg-[#16382B]/10 text-[#16382B] border-[#16382B]/25'
+              : 'bg-[#F2EDE4]/70 text-[#55645C] border-transparent hover:border-[#E2D9CB]'
           }`}
         >
-          Semua Kategori
+          Semua kategori
         </button>
         {CATEGORIES.map((cat) => {
           const active = selectedCategory === cat.id;
@@ -255,13 +262,13 @@ export function StokTab({
               key={cat.id}
               type="button"
               onClick={() => setSelectedCategory(cat.id)}
-              className={`min-h-[40px] px-3.5 py-2 rounded-2xl text-sm font-bold whitespace-nowrap border transition flex items-center gap-1.5 ${
+              className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-[13px] font-semibold whitespace-nowrap border transition flex items-center gap-1.5 ${
                 active
-                  ? 'bg-[#1B7A4E] text-white border-[#1B7A4E]'
-                  : 'bg-white text-stone-700 border-stone-200'
+                  ? 'bg-[#16382B]/10 text-[#16382B] border-[#16382B]/25'
+                  : 'bg-[#F2EDE4]/70 text-[#55645C] border-transparent hover:border-[#E2D9CB]'
               }`}
             >
-              <span>{cat.emoji}</span>
+              <span className="text-[15px] leading-none">{cat.emoji}</span>
               <span>{cat.shortLabel}</span>
             </button>
           );
@@ -270,11 +277,13 @@ export function StokTab({
 
       {/* Daftar Kartu Stok */}
       {filteredItems.length === 0 ? (
-        <div className="bg-white rounded-3xl p-8 border border-stone-200 text-center">
-          <p className="text-3xl mb-2">📦</p>
-          <p className="font-bold text-stone-800">Belum ada barang di filter ini</p>
-          <p className="text-sm text-stone-500 mt-1">
-            Coba pilih kategori lain atau tambah barang baru.
+        <div className="card-elevated rounded-[24px] p-10 text-center">
+          <div className="w-14 h-14 rounded-2xl bg-[#F2EDE4] text-[#55645C] flex items-center justify-center mx-auto mb-3">
+            <PackageOpen className="w-7 h-7" />
+          </div>
+          <p className="font-semibold text-[#14221C] text-[15px]">Belum ada barang di filter ini</p>
+          <p className="text-[13px] text-[#55645C] mt-1">
+            Coba pilih kategori lain atau tekan tombol Tambah di atas.
           </p>
         </div>
       ) : (
@@ -289,72 +298,80 @@ export function StokTab({
 
             const statusBadge =
               status === 'habis'
-                ? { text: 'Habis', cls: 'bg-red-100 text-red-700 border-red-200' }
+                ? {
+                    text: 'Habis',
+                    cls: 'bg-[#FDECEC] text-[#C4322B] border-[#F9C9C7]',
+                    bar: 'bg-[#C4322B]',
+                  }
                 : status === 'menipis'
-                  ? { text: 'Menipis', cls: 'bg-amber-100 text-amber-800 border-amber-200' }
-                  : { text: 'Aman', cls: 'bg-emerald-100 text-emerald-800 border-emerald-200' };
+                  ? {
+                      text: 'Menipis',
+                      cls: 'bg-[#FEF5E6] text-[#B45309] border-[#FBE2B4]',
+                      bar: 'bg-[#D97706]',
+                    }
+                  : {
+                      text: 'Aman',
+                      cls: 'bg-[#EAF7F0] text-[#157F4B] border-[#C7EBDA]',
+                      bar: 'bg-[#157F4B]',
+                    };
+
+            const levelRatio =
+              item.minStock > 0
+                ? Math.min(100, Math.round((item.currentStock / (item.minStock * 2)) * 100))
+                : item.currentStock > 0
+                  ? 100
+                  : 0;
 
             return (
               <div
                 key={item.id}
-                className="bg-white rounded-3xl p-4 border border-stone-200/90 shadow-xs space-y-3"
+                className="card-elevated rounded-[22px] p-4 space-y-3"
               >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-lg">{cat.emoji}</span>
-                      <h3 className="text-base font-extrabold text-stone-900 leading-snug">
-                        {item.name}
-                      </h3>
-                      <span
-                        className={`px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${statusBadge.cls}`}
-                      >
-                        {statusBadge.text}
-                      </span>
+                <div className="flex items-start justify-between gap-2.5">
+                  <div className="flex items-start gap-3 min-w-0">
+                    <div
+                      className="w-11 h-11 rounded-2xl flex items-center justify-center text-[21px] shrink-0 border border-black/5"
+                      style={{ backgroundColor: cat.bgLight }}
+                    >
+                      {cat.emoji}
                     </div>
 
-                    <div className="flex items-center gap-2 flex-wrap mt-1 text-xs font-semibold text-stone-500">
-                      <span>{cat.shortLabel}</span>
-                      <span>•</span>
-                      <span>Min: {formatQuantity(item.minStock, item.unit)}</span>
-                      {item.lastUnitPrice > 0 && (
-                        <>
-                          <span>•</span>
-                          <span>
-                            {formatRupiah(item.lastUnitPrice)}/{item.unit}
-                          </span>
-                        </>
-                      )}
-                    </div>
-
-                    {expSoon && expDays !== null && (
-                      <div className="inline-flex items-center gap-1 mt-1.5 px-2.5 py-1 rounded-xl bg-orange-100 text-orange-800 text-xs font-bold">
-                        <Clock className="w-3.5 h-3.5" />
-                        {expDays <= 0
-                          ? 'Sudah lewat tanggal segar!'
-                          : expDays === 1
-                            ? 'Sebaiknya dimasak besok'
-                            : `Segar ${expDays} hari lagi`}
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h3 className="text-[15.5px] font-semibold tracking-[-0.015em] text-[#14221C] leading-snug">
+                          {item.name}
+                        </h3>
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[11px] font-semibold border ${statusBadge.cls}`}
+                        >
+                          {statusBadge.text}
+                        </span>
                       </div>
-                    )}
 
-                    {pred && item.currentStock > 0 && (
-                      <p className="text-xs font-semibold text-stone-600 mt-1.5">
-                        {pred.predictedDaysLeft <= 7
-                          ? `⚡ Perkiraan habis ${Math.max(1, Math.round(pred.predictedDaysLeft))} hari lagi`
-                          : `📅 Cukup sekitar ${Math.round(pred.predictedDaysLeft)} hari`}
-                      </p>
-                    )}
+                      <div className="flex items-center gap-1.5 flex-wrap mt-1 text-[12px] font-medium text-[#55645C] num-tabular">
+                        <span>{cat.shortLabel}</span>
+                        <span className="text-[#C8C0B4]">•</span>
+                        <span>Min {formatQuantity(item.minStock, item.unit)}</span>
+                        {item.lastUnitPrice > 0 && (
+                          <>
+                            <span className="text-[#C8C0B4]">•</span>
+                            <span>
+                              {formatRupiah(item.lastUnitPrice)}/{item.unit}
+                            </span>
+                          </>
+                        )}
+                      </div>
+                    </div>
                   </div>
 
-                  <div className="flex items-center gap-1 shrink-0">
+                  <div className="flex items-center gap-0.5 shrink-0">
                     <button
                       type="button"
                       onClick={() => openEditModal(item)}
                       aria-label={`Ubah ${item.name}`}
-                      className="tap-target p-2.5 rounded-xl text-stone-500 hover:bg-stone-100"
+                      className="w-10 h-10 rounded-xl text-[#7C8A83] hover:text-[#16382B] hover:bg-[#F2EDE4] flex items-center justify-center transition"
                     >
-                      <Pencil className="w-4 h-4" />
+                      <Pencil className="w-[16px] h-[16px]" />
                     </button>
                     <button
                       type="button"
@@ -365,31 +382,62 @@ export function StokTab({
                         }
                       }}
                       aria-label={`Hapus ${item.name}`}
-                      className="tap-target p-2.5 rounded-xl text-stone-400 hover:text-red-600 hover:bg-red-50"
+                      className="w-10 h-10 rounded-xl text-[#9AA59F] hover:text-[#C4322B] hover:bg-[#FDECEC] flex items-center justify-center transition"
                     >
-                      <Trash2 className="w-4 h-4" />
+                      <Trash2 className="w-[16px] h-[16px]" />
                     </button>
                   </div>
                 </div>
 
-                {/* Tombol Cepat - / + Ramah Jari Ibu */}
-                <div className="flex items-center justify-between gap-3 pt-2 border-t border-stone-100">
+                {/* Progress level stok & metadata prediksi */}
+                <div className="space-y-2">
+                  <div className="w-full h-1.5 rounded-full bg-[#EFEAE1] overflow-hidden">
+                    <div
+                      className={`h-full rounded-full transition-all duration-300 ${statusBadge.bar}`}
+                      style={{ width: `${levelRatio}%` }}
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    {expSoon && expDays !== null ? (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FDF0EB] text-[#A63F1E] text-[12px] font-semibold">
+                        <Clock className="w-3.5 h-3.5" />
+                        {expDays <= 0
+                          ? 'Lewat batas segar'
+                          : expDays === 1
+                            ? 'Masak besok'
+                            : `Segar ${expDays} hari lagi`}
+                      </span>
+                    ) : (
+                      <span className="text-[12px] font-medium text-[#55645C] num-tabular">
+                        {pred && item.currentStock > 0
+                          ? pred.predictedDaysLeft <= 7
+                            ? `Perkiraan habis ${Math.max(1, Math.round(pred.predictedDaysLeft))} hari lagi`
+                            : `Cukup sekitar ${Math.round(pred.predictedDaysLeft)} hari`
+                          : 'Stok perlu diisi ulang'}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Tactile Pill Stepper */}
+                <div className="bg-[#F7F4EE] rounded-2xl p-1.5 border border-[#ECE6DC] flex items-center justify-between gap-2">
                   <button
                     type="button"
                     disabled={item.currentStock <= 0}
                     onClick={() => handleStep(item, -1)}
                     aria-label={`Kurangi ${item.name}`}
-                    className="min-h-[48px] min-w-[84px] px-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 font-extrabold text-base active:scale-95 disabled:opacity-40 transition flex items-center justify-center gap-1"
+                    className="min-h-[46px] min-w-[78px] px-3 rounded-xl bg-white border border-[#E5DFD5] shadow-[0_1px_2px_rgba(22,56,43,0.06)] text-[#C4322B] font-semibold text-[14px] num-tabular active:scale-95 disabled:opacity-40 transition flex items-center justify-center gap-1"
                   >
-                    <Minus className="w-5 h-5" />
+                    <Minus className="w-4 h-4 stroke-[2.5]" />
                     <span>{step}</span>
                   </button>
 
                   <div className="text-center flex-1">
-                    <p className="text-xs font-semibold text-stone-400 uppercase tracking-wide">
-                      Sisa Stok
+                    <p className="text-[11px] font-medium text-[#7C8A83] leading-none">
+                      Sisa stok
                     </p>
-                    <p className="text-xl font-black text-stone-900">
+                    <p className="text-[19px] font-bold tracking-[-0.02em] text-[#14221C] mt-1 leading-none num-tabular">
                       {formatQuantity(item.currentStock, item.unit)}
                     </p>
                   </div>
@@ -398,9 +446,9 @@ export function StokTab({
                     type="button"
                     onClick={() => handleStep(item, 1)}
                     aria-label={`Tambah ${item.name}`}
-                    className="min-h-[48px] min-w-[84px] px-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-[#1B7A4E] font-extrabold text-base active:scale-95 transition flex items-center justify-center gap-1"
+                    className="min-h-[46px] min-w-[78px] px-3 rounded-xl bg-[#16382B] text-[#FAF7F1] shadow-[0_2px_8px_-2px_rgba(22,56,43,0.4)] font-semibold text-[14px] num-tabular hover:bg-[#1E4D3B] active:scale-95 transition flex items-center justify-center gap-1"
                   >
-                    <Plus className="w-5 h-5" />
+                    <Plus className="w-4 h-4 stroke-[2.5]" />
                     <span>{step}</span>
                   </button>
                 </div>
@@ -410,18 +458,26 @@ export function StokTab({
         </div>
       )}
 
-      {/* Modal Tambah / Edit Barang */}
+      {/* Bottom Sheet Modal Tambah / Edit Barang */}
       {showModal && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-          <div className="bg-[#FAF7F2] w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl p-5 shadow-xl">
+        <div className="fixed inset-0 z-50 bg-[#0F1F18]/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+          <div className="bg-[#F7F4EE] w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-t-[28px] sm:rounded-[28px] px-5 pt-3 pb-6 shadow-2xl animate-sheet-up">
+            <div className="w-10 h-1 rounded-full bg-[#CFC7BA] mx-auto mb-4 sm:hidden" />
+
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-extrabold text-stone-900">
-                {form.id ? 'Ubah Data Barang' : 'Tambah Barang Baru'}
-              </h3>
+              <div>
+                <h3 className="text-[18px] font-bold tracking-[-0.02em] text-[#14221C]">
+                  {form.id ? 'Ubah Data Barang' : 'Tambah Barang Baru'}
+                </h3>
+                <p className="text-[12px] text-[#55645C] mt-0.5">
+                  Isi seperlunya agar pencatatan tetap cepat
+                </p>
+              </div>
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="tap-target p-2 rounded-xl bg-white border border-stone-200"
+                aria-label="Tutup form"
+                className="w-10 h-10 rounded-full bg-white border border-[#E8E2D8] flex items-center justify-center text-[#55645C]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -429,8 +485,8 @@ export function StokTab({
 
             {!form.id && (
               <div className="mb-4">
-                <p className="text-xs font-bold text-stone-600 mb-2">
-                  Pilihan cepat barang dapur (tinggal sentuh):
+                <p className="text-[12px] font-semibold text-[#55645C] mb-2">
+                  Pilihan cepat barang dapur
                 </p>
                 <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
                   {INDONESIAN_QUICK_PRESETS.slice(0, 14).map((preset) => (
@@ -438,7 +494,7 @@ export function StokTab({
                       key={preset.name}
                       type="button"
                       onClick={() => applyPreset(preset)}
-                      className="px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs font-bold text-stone-800 whitespace-nowrap hover:border-[#1B7A4E] active:scale-95"
+                      className="px-3 py-2 rounded-xl bg-white border border-[#E8E2D8] text-[12px] font-semibold text-[#14221C] whitespace-nowrap hover:border-[#16382B] active:scale-95 transition"
                     >
                       {CATEGORY_MAP[preset.category].emoji} {preset.name}
                     </button>
@@ -449,29 +505,33 @@ export function StokTab({
 
             <form onSubmit={handleSave} className="space-y-4">
               <div>
-                <label className="block text-sm font-bold text-stone-800 mb-1">Nama Barang</label>
+                <label className="block text-[13px] font-semibold text-[#14221C] mb-1.5">
+                  Nama barang
+                </label>
                 <input
                   type="text"
                   required
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder="Contoh: Beras Pulen, Minyak Goreng..."
-                  className="w-full min-h-[48px] px-4 rounded-2xl bg-white border border-stone-300 text-base"
+                  placeholder="Contoh: Beras Pulen, Minyak Goreng"
+                  className="w-full min-h-[48px] px-4 rounded-2xl bg-white border border-[#E0D9CE] text-[15px] text-[#14221C] focus:outline-none focus:border-[#16382B] focus:ring-2 focus:ring-[#16382B]/15"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-stone-800 mb-1">Kategori</label>
+                <label className="block text-[13px] font-semibold text-[#14221C] mb-1.5">
+                  Kategori
+                </label>
                 <div className="grid grid-cols-2 gap-2">
                   {CATEGORIES.map((cat) => (
                     <button
                       key={cat.id}
                       type="button"
                       onClick={() => setForm({ ...form, category: cat.id })}
-                      className={`min-h-[44px] px-3 py-2 rounded-2xl border text-left text-sm font-bold flex items-center gap-2 ${
+                      className={`min-h-[44px] px-3 py-2 rounded-xl border text-left text-[13px] font-semibold flex items-center gap-2 transition ${
                         form.category === cat.id
-                          ? 'bg-[#1B7A4E] text-white border-[#1B7A4E]'
-                          : 'bg-white text-stone-800 border-stone-200'
+                          ? 'bg-[#16382B] text-[#FAF7F1] border-[#16382B]'
+                          : 'bg-white text-[#14221C] border-[#E8E2D8]'
                       }`}
                     >
                       <span>{cat.emoji}</span>
@@ -482,17 +542,19 @@ export function StokTab({
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-stone-800 mb-1">Satuan</label>
-                <div className="flex flex-wrap gap-2">
+                <label className="block text-[13px] font-semibold text-[#14221C] mb-1.5">
+                  Satuan
+                </label>
+                <div className="flex flex-wrap gap-1.5">
                   {UNITS.map((u: UnitType) => (
                     <button
                       key={u}
                       type="button"
                       onClick={() => setForm({ ...form, unit: u })}
-                      className={`min-h-[40px] px-3.5 py-1.5 rounded-xl border text-sm font-bold ${
+                      className={`min-h-[38px] px-3.5 py-1.5 rounded-xl border text-[13px] font-semibold transition ${
                         form.unit === u
-                          ? 'bg-stone-900 text-white border-stone-900'
-                          : 'bg-white text-stone-700 border-stone-200'
+                          ? 'bg-[#16382B] text-[#FAF7F1] border-[#16382B]'
+                          : 'bg-white text-[#55645C] border-[#E8E2D8]'
                       }`}
                     >
                       {u}
@@ -503,8 +565,8 @@ export function StokTab({
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-sm font-bold text-stone-800 mb-1">
-                    Stok Sekarang ({form.unit})
+                  <label className="block text-[13px] font-semibold text-[#14221C] mb-1.5">
+                    Stok sekarang ({form.unit})
                   </label>
                   <input
                     type="number"
@@ -513,12 +575,12 @@ export function StokTab({
                     required
                     value={form.currentStock}
                     onChange={(e) => setForm({ ...form, currentStock: Number(e.target.value) })}
-                    className="w-full min-h-[48px] px-4 rounded-2xl bg-white border border-stone-300 text-base font-bold"
+                    className="w-full min-h-[48px] px-4 rounded-2xl bg-white border border-[#E0D9CE] text-[15px] font-semibold num-tabular focus:outline-none focus:border-[#16382B]"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-stone-800 mb-1">
-                    Batas Menipis ({form.unit})
+                  <label className="block text-[13px] font-semibold text-[#14221C] mb-1.5">
+                    Batas menipis ({form.unit})
                   </label>
                   <input
                     type="number"
@@ -527,14 +589,14 @@ export function StokTab({
                     required
                     value={form.minStock}
                     onChange={(e) => setForm({ ...form, minStock: Number(e.target.value) })}
-                    className="w-full min-h-[48px] px-4 rounded-2xl bg-white border border-stone-300 text-base font-bold"
+                    className="w-full min-h-[48px] px-4 rounded-2xl bg-white border border-[#E0D9CE] text-[15px] font-semibold num-tabular focus:outline-none focus:border-[#16382B]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-stone-800 mb-1">
-                  Perkiraan Harga per {form.unit} (Rp)
+                <label className="block text-[13px] font-semibold text-[#14221C] mb-1.5">
+                  Perkiraan harga per {form.unit} (Rp)
                 </label>
                 <input
                   type="number"
@@ -542,13 +604,15 @@ export function StokTab({
                   step="100"
                   value={form.lastUnitPrice}
                   onChange={(e) => setForm({ ...form, lastUnitPrice: Number(e.target.value) })}
-                  className="w-full min-h-[48px] px-4 rounded-2xl bg-white border border-stone-300 text-base font-bold"
+                  className="w-full min-h-[48px] px-4 rounded-2xl bg-white border border-[#E0D9CE] text-[15px] font-semibold num-tabular focus:outline-none focus:border-[#16382B]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-sm font-bold text-stone-800 mb-1">Prioritas</label>
+                  <label className="block text-[13px] font-semibold text-[#14221C] mb-1.5">
+                    Prioritas
+                  </label>
                   <div className="grid grid-cols-2 gap-1.5">
                     {(
                       [
@@ -560,10 +624,10 @@ export function StokTab({
                         key={opt.id}
                         type="button"
                         onClick={() => setForm({ ...form, priority: opt.id })}
-                        className={`min-h-[44px] rounded-xl border text-xs font-bold ${
+                        className={`min-h-[42px] rounded-xl border text-[12px] font-semibold transition ${
                           form.priority === opt.id
-                            ? 'bg-[#1B7A4E] text-white border-[#1B7A4E]'
-                            : 'bg-white text-stone-700 border-stone-200'
+                            ? 'bg-[#16382B] text-[#FAF7F1] border-[#16382B]'
+                            : 'bg-white text-[#55645C] border-[#E8E2D8]'
                         }`}
                       >
                         {opt.label}
@@ -573,22 +637,24 @@ export function StokTab({
                 </div>
 
                 <div>
-                  <label className="block text-sm font-bold text-stone-800 mb-1">Ketahanan</label>
+                  <label className="block text-[13px] font-semibold text-[#14221C] mb-1.5">
+                    Ketahanan
+                  </label>
                   <div className="grid grid-cols-2 gap-1.5">
                     {(
                       [
                         { id: 'tahan_lama', label: 'Awet' },
-                        { id: 'cepat_busuk', label: 'Cepat Basi' },
+                        { id: 'cepat_busuk', label: 'Cepat basi' },
                       ] as { id: ItemPerishability; label: string }[]
                     ).map((opt) => (
                       <button
                         key={opt.id}
                         type="button"
                         onClick={() => setForm({ ...form, perishability: opt.id })}
-                        className={`min-h-[44px] rounded-xl border text-xs font-bold ${
+                        className={`min-h-[42px] rounded-xl border text-[12px] font-semibold transition ${
                           form.perishability === opt.id
-                            ? 'bg-[#1B7A4E] text-white border-[#1B7A4E]'
-                            : 'bg-white text-stone-700 border-stone-200'
+                            ? 'bg-[#16382B] text-[#FAF7F1] border-[#16382B]'
+                            : 'bg-white text-[#55645C] border-[#E8E2D8]'
                         }`}
                       >
                         {opt.label}
@@ -599,21 +665,21 @@ export function StokTab({
               </div>
 
               <div>
-                <label className="block text-sm font-bold text-stone-800 mb-1">
-                  Tanggal Kedaluwarsa / Batas Segar (Opsional)
+                <label className="block text-[13px] font-semibold text-[#14221C] mb-1.5">
+                  Batas segar / kedaluwarsa (opsional)
                 </label>
                 <input
                   type="date"
                   value={form.expiryDate ?? ''}
                   onChange={(e) => setForm({ ...form, expiryDate: e.target.value })}
-                  className="w-full min-h-[48px] px-4 rounded-2xl bg-white border border-stone-300 text-base"
+                  className="w-full min-h-[48px] px-4 rounded-2xl bg-white border border-[#E0D9CE] text-[15px] focus:outline-none focus:border-[#16382B]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={saving}
-                className="w-full min-h-[54px] rounded-2xl bg-[#1B7A4E] text-white font-extrabold text-base shadow-sm hover:bg-[#15633E] active:scale-[0.99] transition"
+                className="w-full min-h-[52px] rounded-2xl bg-[#16382B] text-[#FAF7F1] font-semibold text-[15px] shadow-[0_6px_20px_-6px_rgba(22,56,43,0.5)] hover:bg-[#1E4D3B] active:scale-[0.99] transition"
               >
                 {saving ? 'Menyimpan...' : form.id ? 'Simpan Perubahan' : 'Simpan ke Stok'}
               </button>

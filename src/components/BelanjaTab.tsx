@@ -78,7 +78,6 @@ export function BelanjaTab({
   const [checkoutLines, setCheckoutLines] = useState<DraftCheckoutLine[]>([]);
   const [savingCheckout, setSavingCheckout] = useState(false);
 
-  // Tambahan baris manual di dalam modal checkout
   const [extraName, setExtraName] = useState('');
   const [extraQty, setExtraQty] = useState(1);
   const [extraUnit, setExtraUnit] = useState<UnitType>('bungkus');
@@ -124,7 +123,6 @@ export function BelanjaTab({
     }
   }, [autoOpenCheckout, checkedItems, onConsumedAutoCheckout, pendingItems]);
 
-  // Saran autocomplete dari daftar stok yang ada
   const matchedPantrySuggestions = useMemo(() => {
     const q = quickName.trim().toLowerCase();
     if (q.length < 1) return [];
@@ -227,58 +225,75 @@ export function BelanjaTab({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-start justify-between gap-2">
-        <div>
-          <h2 className="text-xl font-extrabold text-stone-900">Daftar Belanja Keluarga</h2>
-          <p className="text-sm text-stone-500">
-            Centang barang saat di pasar — otomatis tersinkron di HP ibu & anak
-          </p>
+      {/* Header */}
+      <div>
+        <h2 className="text-[22px] font-bold tracking-[-0.025em] text-[#14221C] leading-tight">
+          Daftar Belanja
+        </h2>
+        <p className="text-[13px] text-[#55645C] mt-0.5">
+          Centang saat di pasar — otomatis tersinkron di HP keluarga
+        </p>
+      </div>
+
+      {/* Summary & Primary Actions Card */}
+      <section className="card-elevated rounded-[24px] p-4 space-y-3.5">
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <p className="text-[12px] font-medium text-[#55645C] num-tabular">
+              {pendingItems.length > 0
+                ? `${pendingItems.length} barang belum dibeli`
+                : 'Semua barang sudah dibeli'}
+            </p>
+            <p className="text-[24px] font-bold tracking-[-0.025em] text-[#14221C] mt-0.5 leading-none num-tabular">
+              {formatRupiah(estimatedTotalPending)}
+            </p>
+          </div>
+          <div className="w-11 h-11 rounded-2xl bg-[#EAF7F0] text-[#157F4B] flex items-center justify-center shrink-0">
+            <ShoppingBag className="w-5 h-5" />
+          </div>
         </div>
-      </div>
 
-      {/* Aksi Utama: Share WA & Catat Selesai Belanja */}
-      <div className="grid grid-cols-2 gap-2.5">
-        <button
-          type="button"
-          onClick={handleShareWhatsApp}
-          className="min-h-[50px] px-3.5 py-3 rounded-2xl bg-[#16A34A] text-white font-extrabold text-sm shadow-xs hover:bg-[#15803D] active:scale-95 transition flex items-center justify-center gap-2"
-        >
-          <Share2 className="w-4 h-4 shrink-0" />
-          <span>Bagikan ke WA</span>
-        </button>
+        <div className="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onClick={handleShareWhatsApp}
+            className="min-h-[48px] px-3.5 rounded-2xl bg-[#15803D] text-white font-semibold text-[13.5px] hover:bg-[#166534] active:scale-[0.98] transition flex items-center justify-center gap-2 shadow-xs"
+          >
+            <Share2 className="w-4 h-4 shrink-0" />
+            <span>Kirim ke WA</span>
+          </button>
 
-        <button
-          type="button"
-          onClick={() => openCheckoutFlow(checkedItems.length > 0 ? checkedItems : pendingItems)}
-          className="min-h-[50px] px-3.5 py-3 rounded-2xl bg-[#1B7A4E] text-white font-extrabold text-sm shadow-xs hover:bg-[#15633E] active:scale-95 transition flex items-center justify-center gap-2"
-        >
-          <Receipt className="w-4 h-4 shrink-0" />
-          <span>
-            {checkedItems.length > 0
-              ? `Selesai (${checkedItems.length})`
-              : 'Catat Belanja'}
-          </span>
-        </button>
-      </div>
+          <button
+            type="button"
+            onClick={() => openCheckoutFlow(checkedItems.length > 0 ? checkedItems : pendingItems)}
+            className="min-h-[48px] px-3.5 rounded-2xl bg-[#16382B] text-[#FAF7F1] font-semibold text-[13.5px] hover:bg-[#1E4D3B] active:scale-[0.98] transition flex items-center justify-center gap-2 shadow-xs"
+          >
+            <Receipt className="w-4 h-4 shrink-0" />
+            <span className="num-tabular">
+              {checkedItems.length > 0 ? `Selesai (${checkedItems.length})` : 'Catat Selesai'}
+            </span>
+          </button>
+        </div>
+      </section>
 
       {/* Form Tambah Cepat */}
       <form
         onSubmit={handleQuickAdd}
-        className="bg-white rounded-3xl p-4 border border-stone-200/90 shadow-xs space-y-3"
+        className="card-elevated rounded-[22px] p-4 space-y-3"
       >
         <div className="flex gap-2">
           <input
             type="text"
             value={quickName}
             onChange={(e) => setQuickName(e.target.value)}
-            placeholder="Tambah titipan belanja... (misal: Gula Pasir)"
-            className="flex-1 min-h-[46px] px-3.5 rounded-2xl bg-[#FAF7F2] border border-stone-200 text-base focus:outline-none focus:ring-2 focus:ring-[#1B7A4E]"
+            placeholder="Tambah titipan... (misal: Gula Pasir)"
+            className="flex-1 min-h-[46px] px-3.5 rounded-xl bg-[#F7F4EE] border border-[#E8E2D8] text-[14.5px] text-[#14221C] placeholder:text-[#8E9A94] focus:outline-none focus:border-[#16382B] focus:bg-white transition"
           />
           <button
             type="submit"
-            className="min-h-[46px] px-4 rounded-2xl bg-stone-900 text-white font-bold text-sm active:scale-95 transition flex items-center gap-1"
+            className="min-h-[46px] px-4 rounded-xl bg-[#16382B] text-[#FAF7F1] font-semibold text-[13.5px] hover:bg-[#1E4D3B] active:scale-95 transition flex items-center gap-1 shrink-0"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 stroke-[2.5]" />
             Tambah
           </button>
         </div>
@@ -295,7 +310,7 @@ export function BelanjaTab({
                   setQuickCategory(sug.category);
                   setQuickPrice(sug.lastUnitPrice);
                 }}
-                className="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900"
+                className="px-3 py-1.5 rounded-full bg-[#16382B]/8 border border-[#16382B]/15 text-[12px] font-semibold text-[#16382B]"
               >
                 {sug.name} ({sug.unit})
               </button>
@@ -305,22 +320,22 @@ export function BelanjaTab({
 
         <div className="grid grid-cols-3 gap-2">
           <div>
-            <label className="text-[11px] font-bold text-stone-500">Jumlah</label>
+            <label className="block text-[11px] font-semibold text-[#7C8A83] mb-1">Jumlah</label>
             <input
               type="number"
               step="any"
               min="0.1"
               value={quickQty}
               onChange={(e) => setQuickQty(Number(e.target.value))}
-              className="w-full min-h-[42px] px-3 rounded-xl bg-[#FAF7F2] border border-stone-200 text-sm font-bold"
+              className="w-full min-h-[40px] px-3 rounded-xl bg-[#F7F4EE] border border-[#E8E2D8] text-[13px] font-semibold num-tabular focus:outline-none focus:border-[#16382B]"
             />
           </div>
           <div>
-            <label className="text-[11px] font-bold text-stone-500">Satuan</label>
+            <label className="block text-[11px] font-semibold text-[#7C8A83] mb-1">Satuan</label>
             <select
               value={quickUnit}
               onChange={(e) => setQuickUnit(e.target.value as UnitType)}
-              className="w-full min-h-[42px] px-2.5 rounded-xl bg-[#FAF7F2] border border-stone-200 text-sm font-bold"
+              className="w-full min-h-[40px] px-2.5 rounded-xl bg-[#F7F4EE] border border-[#E8E2D8] text-[13px] font-semibold focus:outline-none focus:border-[#16382B]"
             >
               {UNITS.map((u) => (
                 <option key={u} value={u}>
@@ -330,11 +345,11 @@ export function BelanjaTab({
             </select>
           </div>
           <div>
-            <label className="text-[11px] font-bold text-stone-500">Kategori</label>
+            <label className="block text-[11px] font-semibold text-[#7C8A83] mb-1">Kategori</label>
             <select
               value={quickCategory}
               onChange={(e) => setQuickCategory(e.target.value as CategoryId)}
-              className="w-full min-h-[42px] px-2 rounded-xl bg-[#FAF7F2] border border-stone-200 text-sm font-bold"
+              className="w-full min-h-[40px] px-2 rounded-xl bg-[#F7F4EE] border border-[#E8E2D8] text-[13px] font-semibold focus:outline-none focus:border-[#16382B]"
             >
               {CATEGORIES.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -346,28 +361,15 @@ export function BelanjaTab({
         </div>
       </form>
 
-      {/* Ringkasan Perkiraan */}
-      {pendingItems.length > 0 && (
-        <div className="bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-3 flex items-center justify-between">
-          <div>
-            <p className="text-xs font-bold text-emerald-800">
-              {pendingItems.length} barang belum dibeli
-            </p>
-            <p className="text-base font-black text-emerald-950">
-              Perkiraan: {formatRupiah(estimatedTotalPending)}
-            </p>
-          </div>
-          <ShoppingBag className="w-6 h-6 text-[#1B7A4E]" />
-        </div>
-      )}
-
       {/* Daftar Belum Dicentang */}
       {pendingItems.length === 0 && checkedItems.length === 0 ? (
-        <div className="bg-white rounded-3xl p-8 border border-stone-200 text-center">
-          <p className="text-3xl mb-2">🛒</p>
-          <p className="font-bold text-stone-800">Daftar belanja masih kosong</p>
-          <p className="text-sm text-stone-500 mt-1">
-            Tambah titipan di atas, atau buka tab <strong>Menu & AI</strong> untuk bikin daftar belanja otomatis.
+        <div className="card-elevated rounded-[24px] p-10 text-center">
+          <div className="w-14 h-14 rounded-2xl bg-[#F2EDE4] text-[#55645C] flex items-center justify-center mx-auto mb-3">
+            <ShoppingBag className="w-7 h-7" />
+          </div>
+          <p className="font-semibold text-[#14221C] text-[15px]">Daftar belanja masih kosong</p>
+          <p className="text-[13px] text-[#55645C] mt-1">
+            Tambah titipan di atas, atau buka tab Menu & AI untuk buat otomatis.
           </p>
         </div>
       ) : (
@@ -380,68 +382,72 @@ export function BelanjaTab({
             return (
               <div
                 key={item.id}
-                className="bg-white rounded-2xl p-3.5 border border-stone-200 shadow-xs flex items-center gap-3"
+                className="card-elevated rounded-[20px] p-3.5 flex items-center gap-3"
               >
                 <button
                   type="button"
                   onClick={() => onToggleShoppingItem(item.id)}
                   aria-label={`Tandai ${item.name} sudah dibeli`}
-                  className="w-11 h-11 rounded-2xl border-2 border-stone-300 hover:border-[#1B7A4E] flex items-center justify-center shrink-0 active:scale-95 transition"
+                  className="w-10 h-10 rounded-xl border-2 border-[#CFC6B8] hover:border-[#16382B] bg-[#FAF8F4] flex items-center justify-center shrink-0 active:scale-95 transition"
                 />
 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span>{cat.emoji}</span>
-                    <p className="font-extrabold text-stone-900 text-base leading-snug">
+                    <span className="text-[15px] leading-none">{cat.emoji}</span>
+                    <p className="font-semibold text-[#14221C] text-[14.5px] leading-snug tracking-[-0.01em]">
                       {item.name}
                     </p>
                     {item.source === 'ai_restock' && (
-                      <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">
+                      <span className="px-2 py-0.5 rounded-full bg-[#FDF0EB] text-[#A63F1E] text-[10px] font-semibold">
                         Saran AI
                       </span>
                     )}
                     {item.source === 'ai_menu' && (
-                      <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">
+                      <span className="px-2 py-0.5 rounded-full bg-[#16382B]/10 text-[#16382B] text-[10px] font-semibold">
                         Untuk Menu
                       </span>
                     )}
                   </div>
-                  <p className="text-xs font-semibold text-stone-500 mt-0.5">
+                  <p className="text-[12px] font-medium text-[#55645C] mt-0.5 num-tabular">
                     {formatQuantity(item.quantity, item.unit)}
                     {subtotal > 0 ? ` • ±${formatRupiah(subtotal)}` : ''}
                   </p>
-                  {item.note && <p className="text-xs text-stone-500 mt-0.5">{item.note}</p>}
+                  {item.note && (
+                    <p className="text-[11.5px] text-[#7C8A83] mt-0.5">{item.note}</p>
+                  )}
                 </div>
 
                 <div className="flex items-center gap-1 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onUpdateShoppingItem(item.id, {
-                        quantity: Math.max(step, Number((item.quantity - step).toFixed(2))),
-                      })
-                    }
-                    className="w-9 h-9 rounded-xl bg-stone-100 text-stone-700 flex items-center justify-center active:scale-95"
-                    aria-label="Kurangi jumlah"
-                  >
-                    <Minus className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onUpdateShoppingItem(item.id, {
-                        quantity: Number((item.quantity + step).toFixed(2)),
-                      })
-                    }
-                    className="w-9 h-9 rounded-xl bg-stone-100 text-stone-700 flex items-center justify-center active:scale-95"
-                    aria-label="Tambah jumlah"
-                  >
-                    <Plus className="w-4 h-4" />
-                  </button>
+                  <div className="flex items-center bg-[#F7F4EE] border border-[#ECE6DC] rounded-xl p-0.5 gap-0.5">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onUpdateShoppingItem(item.id, {
+                          quantity: Math.max(step, Number((item.quantity - step).toFixed(2))),
+                        })
+                      }
+                      className="w-8 h-8 rounded-lg bg-white text-[#55645C] hover:text-[#14221C] flex items-center justify-center active:scale-95 shadow-2xs"
+                      aria-label="Kurangi jumlah"
+                    >
+                      <Minus className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onUpdateShoppingItem(item.id, {
+                          quantity: Number((item.quantity + step).toFixed(2)),
+                        })
+                      }
+                      className="w-8 h-8 rounded-lg bg-white text-[#16382B] flex items-center justify-center active:scale-95 shadow-2xs"
+                      aria-label="Tambah jumlah"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                   <button
                     type="button"
                     onClick={() => onRemoveShoppingItem(item.id)}
-                    className="w-9 h-9 rounded-xl text-stone-400 hover:text-red-600 flex items-center justify-center"
+                    className="w-8 h-8 rounded-lg text-[#9AA59F] hover:text-[#C4322B] hover:bg-[#FDECEC] flex items-center justify-center transition"
                     aria-label="Hapus item"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -453,19 +459,19 @@ export function BelanjaTab({
         </div>
       )}
 
-      {/* Bagian Sudah Masuk Keranjang / Dicentang */}
+      {/* Bagian Sudah Masuk Keranjang */}
       {checkedItems.length > 0 && (
         <section className="space-y-2.5 pt-2">
-          <div className="flex items-center justify-between">
-            <h3 className="text-sm font-extrabold text-stone-600">
-              Sudah Masuk Keranjang ({checkedItems.length})
+          <div className="flex items-center justify-between px-1">
+            <h3 className="text-[13px] font-semibold text-[#55645C] num-tabular">
+              Sudah masuk keranjang ({checkedItems.length})
             </h3>
             <button
               type="button"
               onClick={onClearChecked}
-              className="text-xs font-bold text-rose-600 py-1 px-2 rounded-lg hover:bg-rose-50"
+              className="text-[12px] font-semibold text-[#C4322B] py-1 px-2 rounded-lg hover:bg-[#FDECEC]"
             >
-              Hapus yang dicentang
+              Bersihkan
             </button>
           </div>
 
@@ -473,28 +479,29 @@ export function BelanjaTab({
             {checkedItems.map((item) => (
               <div
                 key={item.id}
-                className="bg-stone-100/90 rounded-2xl p-3 border border-stone-200 flex items-center gap-3"
+                className="bg-[#EFEAE1]/75 rounded-2xl p-3 border border-[#E5DFD5] flex items-center gap-3"
               >
                 <button
                   type="button"
                   onClick={() => onToggleShoppingItem(item.id)}
                   aria-label={`Batalkan centang ${item.name}`}
-                  className="w-10 h-10 rounded-xl bg-[#1B7A4E] text-white flex items-center justify-center shrink-0"
+                  className="w-10 h-10 rounded-xl bg-[#16382B] text-[#FAF7F1] flex items-center justify-center shrink-0 active:scale-95 transition"
                 >
-                  <Check className="w-5 h-5 stroke-[3]" />
+                  <Check className="w-5 h-5 stroke-[2.5]" />
                 </button>
                 <div className="flex-1 min-w-0">
-                  <p className="font-bold text-stone-500 line-through text-base truncate">
+                  <p className="font-medium text-[#6A7871] line-through text-[14.5px] truncate">
                     {item.name}
                   </p>
-                  <p className="text-xs text-stone-500">
+                  <p className="text-[12px] text-[#7C8A83] num-tabular">
                     {formatQuantity(item.quantity, item.unit)}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => onRemoveShoppingItem(item.id)}
-                  className="w-9 h-9 rounded-xl text-stone-400 hover:text-red-600 flex items-center justify-center"
+                  className="w-9 h-9 rounded-xl text-[#9AA59F] hover:text-[#C4322B] flex items-center justify-center"
+                  aria-label={`Hapus ${item.name}`}
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -505,29 +512,34 @@ export function BelanjaTab({
           <button
             type="button"
             onClick={() => openCheckoutFlow(checkedItems)}
-            className="w-full min-h-[52px] rounded-2xl bg-[#1B7A4E] text-white font-extrabold text-base shadow-sm active:scale-[0.99] transition flex items-center justify-center gap-2"
+            className="w-full min-h-[52px] rounded-2xl bg-[#16382B] text-[#FAF7F1] font-semibold text-[15px] shadow-[0_6px_20px_-6px_rgba(22,56,43,0.45)] active:scale-[0.99] transition flex items-center justify-center gap-2"
           >
             <CheckCircle2 className="w-5 h-5" />
-            Simpan Belanja & Tambah Otomatis ke Stok
+            Simpan & Tambah Otomatis ke Stok
           </button>
         </section>
       )}
 
-      {/* Modal Selesai Belanja & Catat Transaksi */}
+      {/* Bottom Sheet Modal Selesai Belanja */}
       {showCheckoutModal && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-          <div className="bg-[#FAF7F2] w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl p-5 shadow-xl">
-            <div className="flex items-center justify-between mb-3">
+        <div className="fixed inset-0 z-50 bg-[#0F1F18]/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+          <div className="bg-[#F7F4EE] w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-t-[28px] sm:rounded-[28px] px-5 pt-3 pb-6 shadow-2xl animate-sheet-up">
+            <div className="w-10 h-1 rounded-full bg-[#CFC7BA] mx-auto mb-4 sm:hidden" />
+
+            <div className="flex items-center justify-between mb-4">
               <div>
-                <h3 className="text-lg font-extrabold text-stone-900">Catat Belanja Selesai</h3>
-                <p className="text-xs text-stone-500">
-                  Stok di dapur & harga terakhir akan ikut ter-update otomatis
+                <h3 className="text-[18px] font-bold tracking-[-0.02em] text-[#14221C]">
+                  Catat Belanja Selesai
+                </h3>
+                <p className="text-[12px] text-[#55645C] mt-0.5">
+                  Stok dapur & harga terakhir akan diperbarui otomatis
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowCheckoutModal(false)}
-                className="tap-target p-2 rounded-xl bg-white border border-stone-200"
+                aria-label="Tutup modal belanja"
+                className="w-10 h-10 rounded-full bg-white border border-[#E8E2D8] flex items-center justify-center text-[#55645C]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -536,27 +548,27 @@ export function BelanjaTab({
             <form onSubmit={handleConfirmCheckout} className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-stone-700 mb-1">
-                    Tanggal Belanja
+                  <label className="block text-[12px] font-semibold text-[#55645C] mb-1">
+                    Tanggal belanja
                   </label>
                   <input
                     type="date"
                     required
                     value={checkoutDate}
                     onChange={(e) => setCheckoutDate(e.target.value)}
-                    className="w-full min-h-[46px] px-3 rounded-2xl bg-white border border-stone-300 text-sm font-bold"
+                    className="w-full min-h-[46px] px-3 rounded-xl bg-white border border-[#E0D9CE] text-[14px] font-medium focus:outline-none focus:border-[#16382B]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-stone-700 mb-1">
-                    Tempat Belanja (Opsional)
+                  <label className="block text-[12px] font-semibold text-[#55645C] mb-1">
+                    Tempat (opsional)
                   </label>
                   <input
                     type="text"
                     value={storeName}
                     onChange={(e) => setStoreName(e.target.value)}
                     placeholder="Pasar / Warung"
-                    className="w-full min-h-[46px] px-3 rounded-2xl bg-white border border-stone-300 text-sm font-bold"
+                    className="w-full min-h-[46px] px-3 rounded-xl bg-white border border-[#E0D9CE] text-[14px] font-medium focus:outline-none focus:border-[#16382B]"
                   />
                 </div>
               </div>
@@ -567,10 +579,10 @@ export function BelanjaTab({
                     key={preset}
                     type="button"
                     onClick={() => setStoreName(preset)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border ${
+                    className={`px-3 py-1.5 rounded-full text-[12px] font-semibold whitespace-nowrap border transition ${
                       storeName === preset
-                        ? 'bg-stone-900 text-white border-stone-900'
-                        : 'bg-white text-stone-700 border-stone-200'
+                        ? 'bg-[#16382B] text-[#FAF7F1] border-[#16382B]'
+                        : 'bg-white text-[#55645C] border-[#E8E2D8]'
                     }`}
                   >
                     {preset}
@@ -578,24 +590,24 @@ export function BelanjaTab({
                 ))}
               </div>
 
-              {/* Daftar Barang yang Dibeli */}
+              {/* Barang yang Dibeli */}
               <div className="space-y-2.5">
-                <p className="text-sm font-extrabold text-stone-800">
-                  Barang yang Dibeli ({checkoutLines.length})
+                <p className="text-[13px] font-semibold text-[#14221C] num-tabular">
+                  Barang yang dibeli ({checkoutLines.length})
                 </p>
 
                 {checkoutLines.length === 0 ? (
-                  <p className="text-sm text-stone-500 bg-white rounded-2xl p-4 border border-stone-200 text-center">
+                  <p className="text-[13px] text-[#55645C] bg-white rounded-2xl p-4 border border-[#E8E2D8] text-center">
                     Belum ada barang. Tambahkan di kotak bawah ini ya, Bu.
                   </p>
                 ) : (
                   checkoutLines.map((line, idx) => (
                     <div
                       key={line.draftId}
-                      className="bg-white rounded-2xl p-3 border border-stone-200 space-y-2"
+                      className="bg-white rounded-2xl p-3.5 border border-[#E8E2D8] space-y-2.5"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <p className="font-extrabold text-stone-900 text-sm">
+                        <p className="font-semibold text-[#14221C] text-[14px]">
                           {CATEGORY_MAP[line.category].emoji} {line.name}
                         </p>
                         <button
@@ -605,7 +617,8 @@ export function BelanjaTab({
                               prev.filter((x) => x.draftId !== line.draftId),
                             )
                           }
-                          className="p-1.5 text-stone-400 hover:text-red-600"
+                          className="p-1.5 text-[#9AA59F] hover:text-[#C4322B]"
+                          aria-label={`Hapus ${line.name}`}
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -613,7 +626,7 @@ export function BelanjaTab({
 
                       <div className="grid grid-cols-3 gap-2 items-center">
                         <div>
-                          <label className="text-[11px] font-semibold text-stone-500">
+                          <label className="text-[11px] font-medium text-[#7C8A83]">
                             Jumlah ({line.unit})
                           </label>
                           <input
@@ -631,11 +644,11 @@ export function BelanjaTab({
                                 ),
                               );
                             }}
-                            className="w-full min-h-[40px] px-2.5 rounded-xl bg-[#FAF7F2] border border-stone-200 text-sm font-bold"
+                            className="w-full min-h-[40px] px-2.5 rounded-xl bg-[#F7F4EE] border border-[#E8E2D8] text-[13.5px] font-semibold num-tabular"
                           />
                         </div>
                         <div>
-                          <label className="text-[11px] font-semibold text-stone-500">
+                          <label className="text-[11px] font-medium text-[#7C8A83]">
                             Harga/{line.unit}
                           </label>
                           <input
@@ -653,14 +666,14 @@ export function BelanjaTab({
                                 ),
                               );
                             }}
-                            className="w-full min-h-[40px] px-2.5 rounded-xl bg-[#FAF7F2] border border-stone-200 text-sm font-bold"
+                            className="w-full min-h-[40px] px-2.5 rounded-xl bg-[#F7F4EE] border border-[#E8E2D8] text-[13.5px] font-semibold num-tabular"
                           />
                         </div>
                         <div className="text-right">
-                          <span className="block text-[11px] font-semibold text-stone-500">
+                          <span className="block text-[11px] font-medium text-[#7C8A83]">
                             Subtotal
                           </span>
-                          <span className="text-sm font-black text-[#1B7A4E]">
+                          <span className="text-[13.5px] font-bold text-[#16382B] num-tabular">
                             {formatRupiah(line.subtotal)}
                           </span>
                         </div>
@@ -670,17 +683,17 @@ export function BelanjaTab({
                 )}
               </div>
 
-              {/* Tambah barang ekstra saat di kasir */}
-              <div className="bg-white rounded-2xl p-3.5 border border-dashed border-stone-300 space-y-2.5">
-                <p className="text-xs font-extrabold text-stone-700">
-                  + Tambah Barang Lain yang Ikut Dibeli
+              {/* Tambah Barang Ekstra */}
+              <div className="bg-white rounded-2xl p-3.5 border border-dashed border-[#CFC6B8] space-y-2.5">
+                <p className="text-[12px] font-semibold text-[#55645C]">
+                  + Tambah barang lain yang ikut dibeli
                 </p>
                 <input
                   type="text"
                   value={extraName}
                   onChange={(e) => setExtraName(e.target.value)}
                   placeholder="Nama barang (misal: Kecap Manis)"
-                  className="w-full min-h-[42px] px-3 rounded-xl bg-[#FAF7F2] border border-stone-200 text-sm"
+                  className="w-full min-h-[42px] px-3 rounded-xl bg-[#F7F4EE] border border-[#E8E2D8] text-[13.5px]"
                 />
                 <div className="grid grid-cols-3 gap-2">
                   <input
@@ -690,12 +703,12 @@ export function BelanjaTab({
                     value={extraQty}
                     onChange={(e) => setExtraQty(Number(e.target.value))}
                     placeholder="Qty"
-                    className="min-h-[40px] px-2.5 rounded-xl bg-[#FAF7F2] border border-stone-200 text-sm font-bold"
+                    className="min-h-[40px] px-2.5 rounded-xl bg-[#F7F4EE] border border-[#E8E2D8] text-[13px] font-semibold num-tabular"
                   />
                   <select
                     value={extraUnit}
                     onChange={(e) => setExtraUnit(e.target.value as UnitType)}
-                    className="min-h-[40px] px-2 rounded-xl bg-[#FAF7F2] border border-stone-200 text-sm font-bold"
+                    className="min-h-[40px] px-2 rounded-xl bg-[#F7F4EE] border border-[#E8E2D8] text-[13px] font-semibold"
                   >
                     {UNITS.map((u) => (
                       <option key={u} value={u}>
@@ -710,14 +723,14 @@ export function BelanjaTab({
                     value={extraPrice}
                     onChange={(e) => setExtraPrice(Number(e.target.value))}
                     placeholder="Harga satuan"
-                    className="min-h-[40px] px-2.5 rounded-xl bg-[#FAF7F2] border border-stone-200 text-sm font-bold"
+                    className="min-h-[40px] px-2.5 rounded-xl bg-[#F7F4EE] border border-[#E8E2D8] text-[13px] font-semibold num-tabular"
                   />
                 </div>
                 <div className="flex gap-2">
                   <select
                     value={extraCategory}
                     onChange={(e) => setExtraCategory(e.target.value as CategoryId)}
-                    className="flex-1 min-h-[40px] px-2.5 rounded-xl bg-[#FAF7F2] border border-stone-200 text-xs font-bold"
+                    className="flex-1 min-h-[40px] px-2.5 rounded-xl bg-[#F7F4EE] border border-[#E8E2D8] text-[12px] font-semibold"
                   >
                     {CATEGORIES.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -728,17 +741,17 @@ export function BelanjaTab({
                   <button
                     type="button"
                     onClick={handleAddExtraCheckoutLine}
-                    className="px-4 min-h-[40px] rounded-xl bg-stone-900 text-white text-xs font-bold"
+                    className="px-4 min-h-[40px] rounded-xl bg-[#16382B] text-[#FAF7F1] text-[12px] font-semibold"
                   >
                     Tambahkan
                   </button>
                 </div>
               </div>
 
-              {/* Grand Total & Simpan */}
-              <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-center justify-between">
-                <span className="text-sm font-bold text-emerald-900">Total Belanja</span>
-                <span className="text-2xl font-black text-[#1B7A4E]">
+              {/* Total & Submit */}
+              <div className="bg-[#16382B] text-[#FAF7F1] rounded-2xl p-4 flex items-center justify-between">
+                <span className="text-[13px] font-medium text-[#C8DFD4]">Total belanja</span>
+                <span className="text-[22px] font-bold tracking-[-0.02em] num-tabular">
                   {formatRupiah(checkoutTotal)}
                 </span>
               </div>
@@ -746,7 +759,7 @@ export function BelanjaTab({
               <button
                 type="submit"
                 disabled={savingCheckout || checkoutLines.length === 0}
-                className="w-full min-h-[54px] rounded-2xl bg-[#1B7A4E] text-white font-extrabold text-base shadow-sm disabled:opacity-50 active:scale-[0.99] transition"
+                className="w-full min-h-[52px] rounded-2xl bg-[#D9633B] text-white font-semibold text-[15px] shadow-sm hover:bg-[#C6552F] disabled:opacity-50 active:scale-[0.99] transition"
               >
                 {savingCheckout ? 'Menyimpan...' : 'Simpan & Tambah ke Stok Rumah'}
               </button>
